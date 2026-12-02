@@ -110,22 +110,9 @@
     voile.addEventListener('click', fermer);
     feuille.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
 
-    activer.addEventListener('click', function () {
-      Notification.requestPermission().then(function (perm) {
-        if (perm !== 'granted') return null;
-        return enregistrement.pushManager.getSubscription().then(function (abo) {
-          return abo || enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(CLE_PUBLIQUE) });
-        });
-      }).then(majNotifs, function (e) { etat.textContent = 'L\'activation a échoué (' + e.message + '). Réessaie dans un instant.'; });
-    });
-    tester.addEventListener('click', function () {
-      enregistrement.showNotification('Vols Japon', { body: 'Test réussi : les notifications marchent sur ce téléphone.', icon: '../../icons/icon-192.png', tag: 'test' });
-    });
-    copier.addEventListener('click', function () {
-      var fait = function (t) { copier.textContent = t; setTimeout(function () { copier.textContent = 'Copier le code'; }, 2500); };
-      if (navigator.clipboard) navigator.clipboard.writeText(code.value).then(function () { fait('Code copié'); }, function () { code.select(); fait('Sélectionné : copie-le'); });
-      else { code.select(); fait('Sélectionné : copie-le'); }
-    });
+    activer.addEventListener('click', activerPush);
+    tester.addEventListener('click', testerPush);
+    copier.addEventListener('click', function () { copierCode(copier, code); });
     feuille.vj = { etat: etat, activer: activer, tester: tester, blocCode: blocCode, code: code };
   }
 
@@ -157,19 +144,51 @@
   function octets(b64) { var p = '='.repeat((4 - b64.length % 4) % 4), brut = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(brut, function (c) { return c.charCodeAt(0); }); }
   function codeDe(abo) { var j = abo.toJSON(); return 'VJ1.' + btoa(JSON.stringify({ endpoint: j.endpoint, keys: j.keys })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 
+  function activerPush() {
+    Notification.requestPermission().then(function (perm) {
+      if (perm !== 'granted') return null;
+      return enregistrement.pushManager.getSubscription().then(function (abo) {
+        return abo || enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(CLE_PUBLIQUE) });
+      });
+    }).then(majNotifs, function (e) { afficherEtat('L\'activation a échoué (' + e.message + '). Réessaie dans un instant.'); });
+  }
+  function testerPush() {
+    enregistrement.showNotification('Vols Japon', { body: 'Test réussi : les notifications marchent sur ce téléphone.', icon: '../../icons/icon-192.png', tag: 'test' });
+  }
+  function copierCode(btn, champ) {
+    var texte = champ.value !== undefined ? champ.value : champ.textContent, avant = btn.textContent;
+    var fait = function (t) { btn.textContent = t; setTimeout(function () { btn.textContent = avant; }, 2500); };
+    var choisir = function () { if (champ.select) champ.select(); else getSelection().selectAllChildren(champ); fait('Sélectionné : copie-le'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { fait('Code copié'); }, choisir); else choisir();
+  }
+  var actif = false;
+  function afficherEtat(t) {
+    if (feuille) feuille.vj.etat.textContent = t;
+    var e = document.getElementById('notif-etat'); if (e) e.textContent = t;
+    var n = document.getElementById('notif-note'); if (n) n.hidden = true;
+  }
+  // le panneau Notifications du design (cloche) montre le vrai etat, comme les reglages
+  function majPanneau(abo, impossible) {
+    actif = !!abo;
+    var a = document.getElementById('notif-activer'), c = document.getElementById('notif-code'), cp = document.getElementById('notif-copier');
+    if (a) { a.hidden = !!impossible; (a.querySelector('span') || a).textContent = actif ? 'Tester sur ce téléphone' : 'Activer les notifications'; }
+    if (c && abo) { if (c.value !== undefined) c.value = codeDe(abo); else c.textContent = codeDe(abo); }
+    if (cp) cp.disabled = !abo;
+  }
+
   function majNotifs() {
-    if (!feuille) return;
-    var v = feuille.vj;
+    var v = feuille ? feuille.vj : { etat: {}, activer: {}, tester: {}, blocCode: {}, code: {} };
     v.activer.hidden = true; v.tester.hidden = true; v.blocCode.hidden = true;
-    if (estIOS && !installee()) { v.etat.textContent = 'Sur iPhone, les notifications marchent seulement depuis l\'app installée : dans Safari, touche Partager, puis « Sur l\'écran d\'accueil », et ouvre l\'app depuis son icône.'; return; }
-    if (!pushPossible() || !enregistrement) { v.etat.textContent = 'Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus récent et l\'app installée sur l\'écran d\'accueil.'; return; }
-    if (Notification.permission === 'denied') { v.etat.textContent = 'Notifications refusées. Pour les autoriser : Réglages de l\'iPhone › Notifications › Vols Japon.'; return; }
+    var etatDe = function (t) { afficherEtat(t); majPanneau(null, true); };
+    if (estIOS && !installee()) { etatDe('Sur iPhone, les notifications marchent seulement depuis l\'app installée : dans Safari, touche Partager, puis « Sur l\'écran d\'accueil », et ouvre l\'app depuis son icône.'); return; }
+    if (!pushPossible() || !enregistrement) { etatDe('Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus récent et l\'app installée sur l\'écran d\'accueil.'); return; }
+    if (Notification.permission === 'denied') { etatDe('Notifications refusées. Pour les autoriser : Réglages de l\'iPhone › Notifications › Vols Japon.'); return; }
     enregistrement.pushManager.getSubscription().then(function (abo) {
       if (Notification.permission === 'granted' && abo) {
-        v.etat.textContent = 'Notifications activées sur ce téléphone.';
+        afficherEtat('Notifications activées sur ce téléphone.'); majPanneau(abo);
         v.tester.hidden = false; v.blocCode.hidden = false; v.code.value = codeDe(abo);
       } else {
-        v.etat.textContent = 'Je te préviens quand une offre passe sous ton seuil. Touche le bouton, puis « Autoriser ».';
+        afficherEtat('Je te préviens quand une offre passe sous ton seuil. Touche le bouton, puis « Autoriser ».'); majPanneau(null);
         v.activer.hidden = false;
       }
     });
@@ -186,14 +205,21 @@
     b.addEventListener('click', ouvrir);
     if (r) r.insertAdjacentElement('afterend', b); else document.body.append(b);
 
-    // les boutons de notifications du design ouvrent les reglages (les vraies notifications y sont)
+    // les boutons du panneau Notifications du design font les vraies actions (le design n'avait que des faux boutons)
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('button, a');
-      if (!t || (feuille && feuille.contains(t))) return;
-      if (/Activer les notifications/i.test(t.textContent) || t.matches('#btn-notifs, #vers-notifs, [data-feuille="feuille-notifs"]')) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }
+      var t = e.target.closest && e.target.closest('#notif-activer, #notif-copier, #notif-code');
+      if (!t) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (!enregistrement) return;
+      if (t.id === 'notif-activer') { if (actif) testerPush(); else activerPush(); }
+      else if (actif) copierCode(document.getElementById('notif-copier') || {}, document.getElementById('notif-code'));
     }, true);
-    var note = document.getElementById('notif-note');
-    if (note) note.textContent = 'Active-les depuis les réglages (le rouage en haut).';
+    // certains designs recreent leur panneau a chaque ouverture : on le remet a jour quand il apparait
+    new MutationObserver(function () {
+      var e = document.getElementById('notif-etat');
+      if (e && !e.dataset.vj) { e.dataset.vj = '1'; majNotifs(); }
+    }).observe(document.body, { childList: true, subtree: true });
+    if (!('serviceWorker' in navigator)) majNotifs();
     Array.prototype.forEach.call(document.querySelectorAll('*'), function (n) {
       var re = /Version d.essai/;
       if (!re.test(n.textContent) || n.closest('.vj-feuille') || /^(HTML|BODY|SCRIPT|STYLE)$/.test(n.tagName)) return;
@@ -209,7 +235,7 @@
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('../../sw.js', { scope: '../../' })
         .then(function () { return navigator.serviceWorker.ready; })
-        .then(function (reg) { enregistrement = reg; majNotifs(); }, function () { enregistrement = null; });
+        .then(function (reg) { enregistrement = reg; majNotifs(); }, function () { enregistrement = null; majNotifs(); });
     }
     if (location.hash === '#reglages') ouvrir();
   }
