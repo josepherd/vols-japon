@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Vols Japon</title>
+<meta name="description" content="Paris ⇄ Japon en août 2027 : le meilleur prix du moment, valise comprise, et mon conseil.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Vols Japon">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23bc002d'/%3E%3Ctext x='16' y='23.5' font-size='19' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<symbol id="i-actualiser" viewBox="0 0 24 24"><path d="M19.5 12A7.5 7.5 0 1 1 18.5 8.2M19.6 4.3l-1.1 3.9-3.9-1"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9 5.5 15.5 12 9 18.5"/></symbol>
+<symbol id="i-bas" viewBox="0 0 24 24"><path d="M5.5 9 12 15.5 18.5 9"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16 16 8M10 8h6v6"/></symbol>
+<symbol id="i-alerte" viewBox="0 0 24 24"><path d="M12 4.2 2.9 19.6h18.2zM12 10v4.2M12 16.9v.1"/></symbol>
+<symbol id="i-cloche" viewBox="0 0 24 24"><path d="M6.2 16.5V11a5.8 5.8 0 0 1 11.6 0v5.5l1.7 1.9H4.5zM10 20.6a2.2 2.2 0 0 0 4 0"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><path d="M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17zM12 11v5.2M12 7.9v.1"/></symbol>
+<symbol id="i-loupe" viewBox="0 0 24 24"><path d="M10.8 17.1a6.3 6.3 0 1 0 0-12.6 6.3 6.3 0 0 0 0 12.6zM15.4 15.4 20 20"/></symbol>
+<symbol id="i-fermer" viewBox="0 0 24 24"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.3 4.3L19 7"/></symbol>
+<symbol id="i-non" viewBox="0 0 24 24"><path d="M7 12h10"/></symbol>
+<symbol id="i-baisse" viewBox="0 0 24 24"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13"/></symbol>
+<symbol id="i-hausse" viewBox="0 0 24 24"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5"/></symbol>
+<symbol id="i-stable" viewBox="0 0 24 24"><path d="M5 12h13.5M13 6.5l5.5 5.5-5.5 5.5"/></symbol>
+<symbol id="i-point" viewBox="0 0 24 24"><path d="M12 12h.01"/></symbol>
+</svg>
+
+<div class="page">
+<header class="tete">
+<div class="tete-ligne">
+<h1 class="titre">Vols Japon<span class="sceau" lang="ja" aria-hidden="true">旅</span></h1>
+<button class="bouton-rond" id="actualiser" type="button" aria-label="Actualiser les prix"><svg class="ic" aria-hidden="true"><use href="#i-actualiser"/></svg></button>
+</div>
+<p class="sous-titre">Paris ⇄ Japon · août 2027 · 3 adultes</p>
+</header>
+
+<main>
+<p class="erreur" id="erreur" role="status" hidden></p>
+
+<section class="conseil" id="conseil" aria-labelledby="titre-conseil" aria-busy="true">
+<h2 class="vh" id="titre-conseil">Mon conseil</h2>
+<div class="conseil-haut">
+<p class="tampon" id="tampon"><span class="vh">Mon conseil : </span><span id="tampon-mot"></span></p>
+<p class="releve" id="releve"><span>Chargement des prix…</span></p>
+</div>
+<p class="prix" id="prix"><span class="prix-n">—</span><span class="prix-u">€</span></p>
+<p class="prix-legende" id="prix-legende">par personne, valise comprise</p>
+<div class="regle" id="regle"></div>
+<p class="marge" id="marge"></p>
+<p class="evolution" id="evolution"></p>
+<div class="meilleure" id="meilleure" hidden></div>
+</section>
+
+<section class="vues" id="vues" aria-label="Offres, calendrier et évolution">
+<div id="sentinelle" aria-hidden="true"></div>
+<div class="segments-zone" id="segments-zone">
+<div class="segments" id="segments" role="tablist" aria-label="Affichage">
+<span class="segments-curseur" aria-hidden="true"></span>
+<button role="tab" type="button" id="tab-offres" aria-controls="vue-offres" aria-selected="true">Offres</button>
+<button role="tab" type="button" id="tab-calendrier" aria-controls="vue-calendrier" aria-selected="false" tabindex="-1">Calendrier</button>
+<button role="tab" type="button" id="tab-evolution" aria-controls="vue-evolution" aria-selected="false" tabindex="-1">Évolution</button>
+</div>
+</div>
+
+<div class="vue" role="tabpanel" id="vue-offres" aria-labelledby="tab-offres">
+<h2 class="vue-titre">Les meilleures offres</h2>
+<p class="vue-note">Par personne, valise comprise. Touche une offre pour le détail.</p>
+<ol class="offres" id="offres">
+<li class="squelette" aria-hidden="true"><span></span><span></span></li>
+<li class="squelette" aria-hidden="true"><span></span><span></span></li>
+<li class="squelette" aria-hidden="true"><span></span><span></span></li>
+</ol>
+</div>
+
+<div class="vue" role="tabpanel" id="vue-calendrier" aria-labelledby="tab-calendrier" hidden>
+<h2 class="vue-titre">Quel jour partir</h2>
+<p class="vue-note">Le prix le plus bas pour chaque jour de départ, aller-retour dans la même ville. Touche ou glisse pour lire un prix.</p>
+<div class="graphe" id="calendrier" role="group" aria-label="Calendrier des prix. Flèches pour changer de jour ou de ville." aria-describedby="calendrier-lecture"></div>
+<p class="lecture" id="calendrier-lecture" aria-live="polite"></p>
+<ul class="legende" id="calendrier-legende" hidden></ul>
+<p class="vue-note">Prix arrondis par Google ; ceux des offres sont vérifiés.</p>
+</div>
+
+<div class="vue" role="tabpanel" id="vue-evolution" aria-labelledby="tab-evolution" hidden>
+<h2 class="vue-titre">Évolution du meilleur prix</h2>
+<p class="vue-note">Un point par recherche, vers 8&nbsp;h et 20&nbsp;h. Pointillés : ton seuil.</p>
+<div class="graphe" id="courbe" role="group" aria-label="Courbe des prix. Flèches pour passer d’une recherche à l’autre." aria-describedby="courbe-lecture"></div>
+<p class="lecture" id="courbe-lecture" aria-live="polite"></p>
+<dl class="chiffres" id="chiffres"></dl>
+</div>
+</section>
+
+<section class="plus" aria-labelledby="titre-plus">
+<h2 class="plus-titre" id="titre-plus">Réglages et infos</h2>
+<ul class="groupe">
+<li><button class="rangee" type="button" data-feuille="feuille-notifs" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-cloche"/></svg><span class="rangee-texte">Notifications</span><span class="rangee-valeur">Non activées</span><svg class="ic chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+<li><button class="rangee" type="button" data-feuille="feuille-regles" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span class="rangee-texte">Comment je décide</span><svg class="ic chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+<li><button class="rangee" type="button" data-feuille="feuille-sites" aria-haspopup="dialog"><svg class="ic" aria-hidden="true"><use href="#i-loupe"/></svg><span class="rangee-texte">Sites consultés</span><span class="rangee-valeur" id="sites-resume"></span><svg class="ic chevron" aria-hidden="true"><use href="#i-chevron"/></svg></button></li>
+</ul>
+</section>
+</main>
+
+<footer class="pied">
+<p>Version d’essai 2 · Japon discret</p>
+<a href="../">Toutes les versions</a>
+</footer>
+</div>
+
+<dialog class="feuille" id="feuille-notifs" aria-labelledby="titre-notifs">
+<div class="feuille-tete">
+<span class="poignee" aria-hidden="true"></span>
+<h2 id="titre-notifs">Notifications</h2>
+<button class="bouton-rond fermer" type="button" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-fermer"/></svg></button>
+</div>
+<div class="feuille-corps">
+<p class="etat"><svg class="ic" aria-hidden="true"><use href="#i-cloche"/></svg><span id="notif-etat">Pas encore activées sur ce téléphone</span></p>
+<p class="texte">Je te préviens dès qu’une offre passe sous <b class="js-seuil">1 100 €</b> par personne, valise comprise.</p>
+<button class="btn btn-plein btn-large" id="notif-activer" type="button">Activer les notifications</button>
+<p class="note" id="notif-note" role="status">Les notifications s’activent dans l’app installée.</p>
+<div class="code-bloc">
+<label class="code-titre" for="notif-code">Code de l’appareil</label>
+<textarea class="code" id="notif-code" rows="2" readonly placeholder="Il apparaît ici après l’activation."></textarea>
+<p class="note">À envoyer une seule fois pour recevoir les alertes.</p>
+<button class="btn btn-ligne btn-large" type="button" disabled>Copier le code</button>
+</div>
+</div>
+</dialog>
+
+<dialog class="feuille" id="feuille-regles" aria-labelledby="titre-regles">
+<div class="feuille-tete">
+<span class="poignee" aria-hidden="true"></span>
+<h2 id="titre-regles">Comment je décide</h2>
+<button class="bouton-rond fermer" type="button" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-fermer"/></svg></button>
+</div>
+<div class="feuille-corps">
+<dl class="regles">
+<dt>Quand</dt><dd>Deux recherches par jour, vers 8&nbsp;h et 20&nbsp;h.</dd>
+<dt>Dates</dt><dd>Départ du 27 juillet au 18 août 2027, retour au plus tard le 31 août, pour 13 à 16 jours.</dd>
+<dt>Villes</dt><dd>Tokyo <span class="kanji" lang="ja" aria-hidden="true">東京</span>, Osaka <span class="kanji" lang="ja" aria-hidden="true">大阪</span>, Nagoya <span class="kanji" lang="ja" aria-hidden="true">名古屋</span>, Fukuoka <span class="kanji" lang="ja" aria-hidden="true">福岡</span> ou Sapporo <span class="kanji" lang="ja" aria-hidden="true">札幌</span>. L’arrivée et le retour peuvent être dans deux villes différentes.</dd>
+<dt>Valise</dt><dd>Chaque prix compte une valise en soute de 23 kg par personne. Si le tarif ne la comprend pas, j’ajoute son prix et l’offre le signale.</dd>
+<dt>Conseil</dt><dd>Sous <b class="js-seuil">1 100 €</b> par personne, je te conseille de réserver et je t’envoie une notification.</dd>
+<dt>Achat</dt><dd>Je ne réserve et ne paie jamais rien : c’est toi qui achètes.</dd>
+<dt>Calendrier</dt><dd>Ses prix sont ceux de Google, arrondis. Ceux des offres sont vérifiés.</dd>
+</dl>
+<details class="note-complete" id="note-bloc" hidden>
+<summary>Note complète de la dernière recherche</summary>
+<p id="note-texte"></p>
+</details>
+</div>
+</dialog>
+
+<dialog class="feuille" id="feuille-sites" aria-labelledby="titre-sites">
+<div class="feuille-tete">
+<span class="poignee" aria-hidden="true"></span>
+<h2 id="titre-sites">Sites consultés</h2>
+<button class="bouton-rond fermer" type="button" aria-label="Fermer"><svg class="ic" aria-hidden="true"><use href="#i-fermer"/></svg></button>
+</div>
+<div class="feuille-corps">
+<p class="texte" id="sites-quand"></p>
+<ul class="sites" id="sites-liste"></ul>
+<p class="note">Les prix du calendrier viennent de Google et sont arrondis.</p>
+</div>
+</dialog>
+</body>
+</html>
