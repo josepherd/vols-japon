@@ -190,7 +190,7 @@
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('button, a');
       if (!t || (feuille && feuille.contains(t))) return;
-      if (/Activer les notifications/i.test(t.textContent)) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }
+      if (/Activer les notifications/i.test(t.textContent) || t.matches('#btn-notifs, #vers-notifs, [data-feuille="feuille-notifs"]')) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }
     }, true);
     var note = document.getElementById('notif-note');
     if (note) note.textContent = 'Active-les depuis les réglages (le rouage en haut).';
