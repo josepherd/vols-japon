@@ -10,7 +10,7 @@ body.vj-bloque { overflow: hidden; }
 
 .vj-voile {
   position: fixed; inset: 0; z-index: 9998; background: rgba(0, 0, 0, .4);
-  opacity: 0; transition: opacity .28s ease-out;
+  opacity: 0; transition: opacity .34s ease;
 }
 .vj-voile.vj-ouvert { opacity: 1; }
 
@@ -22,7 +22,7 @@ body.vj-bloque { overflow: hidden; }
   background: var(--vj-fond); color: var(--vj-texte); border-radius: 14px 14px 0 0;
   font: 400 1.0625rem/1.35 -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
   -webkit-text-size-adjust: 100%; text-align: left; letter-spacing: normal; text-transform: none;
-  transform: translateY(100%); transition: transform .32s cubic-bezier(.32, .72, 0, 1);
+  transform: translateY(100%); transition: transform .42s cubic-bezier(.32, .72, 0, 1); will-change: transform;
   box-shadow: 0 -6px 30px rgba(0, 0, 0, .18);
 }
 .vj-feuille.vj-ouvert { transform: none; }
@@ -87,3 +87,14 @@ body.vj-bloque { overflow: hidden; }
 .vj-partager { display: flex; width: 100%; margin-top: 10px; box-sizing: border-box; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font: inherit; }
 .vj-partager svg { width: 18px; height: 18px; flex: none; }
 .vj-partager.vj-dans-pile { margin-top: 0; }
+.vj-feuille:not(.vj-ouvert) { transition-duration: .3s; transition-timing-function: cubic-bezier(.4, 0, 1, 1); }
+.vj-tete { touch-action: none; }
+/* fond du panneau du design 3 : fondu au lieu d'apparaitre d'un coup */
+.fiche[open]::backdrop { animation: vj-fondu .3s ease-out; }
+@keyframes vj-fondu { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fiche[open]::backdrop { animation: none; } }
+/* actualisation : contenu estompe pendant le chargement, puis fondu d'apparition */
+main.vj-charge { opacity: .45; transition: opacity .2s ease; }
+main.vj-revele { animation: vj-revele .45s ease-out; }
+@keyframes vj-revele { from { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { main.vj-charge { opacity: 1; } main.vj-revele { animation: none; } }

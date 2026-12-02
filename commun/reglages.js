@@ -121,6 +121,7 @@
     document.body.append(voile, feuille);
     voile.addEventListener('click', fermer);
     feuille.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+    brancherGlisser(tete, null); brancherGlisser(corps, corps);
 
     activer.addEventListener('click', activerPush);
     tester.addEventListener('click', testerPush);
@@ -132,19 +133,48 @@
     if (!feuille) construire();
     feuille.classList.toggle('vj-sombre', estSombre());
     dernierFocus = document.activeElement;
+    clearTimeout(minuteurFermer);
     voile.hidden = false; feuille.hidden = false;
-    requestAnimationFrame(function () { voile.classList.add('vj-ouvert'); feuille.classList.add('vj-ouvert'); });
+    void feuille.offsetHeight; // le navigateur pose la position de depart : le glissement part toujours d'en bas
+    voile.classList.add('vj-ouvert'); feuille.classList.add('vj-ouvert');
     document.body.classList.add('vj-bloque');
     majNotifs();
-    feuille.querySelector('.vj-ok').focus();
+    feuille.querySelector('.vj-ok').focus({ preventScroll: true });
   }
+  var minuteurFermer = null;
   function fermer() {
-    if (!feuille || feuille.hidden) return;
+    if (!feuille || feuille.hidden || !feuille.classList.contains('vj-ouvert')) return;
+    feuille.style.transform = ''; feuille.style.transition = ''; voile.style.opacity = '';
     voile.classList.remove('vj-ouvert'); feuille.classList.remove('vj-ouvert');
     document.body.classList.remove('vj-bloque');
     var lent = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(function () { voile.hidden = true; feuille.hidden = true; }, lent ? 280 : 0);
-    if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+    minuteurFermer = setTimeout(function () { voile.hidden = true; feuille.hidden = true; }, lent ? 340 : 0);
+    if (dernierFocus && dernierFocus.focus) dernierFocus.focus({ preventScroll: true });
+  }
+  // tirer la feuille vers le bas (par sa poignee/son titre, ou depuis le haut de la liste) pour la fermer, comme sur iPhone
+  function brancherGlisser(zone, corps) {
+    var y0 = null, dy = 0, t0 = 0;
+    zone.addEventListener('touchstart', function (e) {
+      if (e.target.closest('button') && zone.classList.contains('vj-tete')) return;
+      if (corps && corps.scrollTop > 0) return;
+      y0 = e.touches[0].clientY; dy = 0; t0 = Date.now();
+    }, { passive: true });
+    zone.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      dy = e.touches[0].clientY - y0;
+      if (dy <= 0) { feuille.style.transform = ''; feuille.style.transition = ''; return; }
+      if (e.cancelable) e.preventDefault();
+      feuille.style.transition = 'none';
+      feuille.style.transform = 'translateY(' + dy + 'px)';
+      voile.style.opacity = String(Math.max(0, 1 - dy / feuille.offsetHeight));
+    }, { passive: false });
+    zone.addEventListener('touchend', function () {
+      if (y0 === null) return;
+      var rapide = dy > 30 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      y0 = null;
+      if (dy > feuille.offsetHeight * 0.25 || rapide) fermer();
+      else { feuille.style.transition = ''; feuille.style.transform = ''; voile.style.opacity = ''; }
+    });
   }
   window.vjOuvrirReglages = ouvrir;
 
@@ -174,7 +204,9 @@
     if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { fait('Code copié'); }, choisir); else choisir();
   }
   var actif = false;
+  var dernier = null; // dernier etat connu, reaffiche tout de suite quand un panneau s'ouvre (pas de texte qui saute)
   function afficherEtat(t) {
+    dernier = dernier || {}; dernier.texte = t;
     if (feuille) feuille.vj.etat.textContent = t;
     var e = document.getElementById('notif-etat'); if (e) e.textContent = t;
     var n = document.getElementById('notif-note'); if (n) n.hidden = true;
@@ -182,6 +214,7 @@
   // le panneau Notifications du design (cloche) montre le vrai etat, comme les reglages
   function majPanneau(abo, impossible) {
     actif = !!abo;
+    dernier = { texte: dernier && dernier.texte, abo: abo, impossible: impossible };
     var a = document.getElementById('notif-activer'), c = document.getElementById('notif-code'), cp = document.getElementById('notif-copier');
     if (a) { a.hidden = !!impossible; (a.querySelector('span') || a).textContent = actif ? 'Tester sur ce téléphone' : 'Activer les notifications'; }
     if (c && abo) { if (c.value !== undefined) c.value = codeDe(abo); else c.textContent = codeDe(abo); }
@@ -228,6 +261,25 @@
     b.addEventListener('click', ouvrir);
     if (r) r.insertAdjacentElement('afterend', b); else document.body.append(b);
 
+    // actualisation : le contenu s'estompe pendant le chargement puis revient en fondu (le design garde sa propre facon de charger)
+    var main = document.querySelector('main');
+    if (r && main) {
+      var occupe = function () { return r.disabled || r.getAttribute('aria-busy') === 'true' || /\b(en-cours|tourne)\b/.test(r.className); };
+      var debut = 0;
+      var finir = function () {
+        if (!main.classList.contains('vj-charge')) return;
+        var reste = 260 - (Date.now() - debut); // le fondu dure au moins le temps d'etre vu
+        if (reste > 0) { setTimeout(finir, reste); return; }
+        main.classList.remove('vj-charge'); main.classList.add('vj-revele');
+        setTimeout(function () { main.classList.remove('vj-revele'); }, 500);
+      };
+      new MutationObserver(function () { if (!occupe()) finir(); }).observe(r, { attributes: true });
+      r.addEventListener('click', function () {
+        debut = Date.now(); main.classList.remove('vj-revele'); main.classList.add('vj-charge');
+        setTimeout(function () { if (!occupe()) finir(); }, 350); // chargement tres rapide : on revele quand meme
+      });
+    }
+
     // les boutons du panneau Notifications du design font les vraies actions (le design n'avait que des faux boutons)
     document.addEventListener('click', function (e) {
       var t = e.target.closest && e.target.closest('#notif-activer, #notif-copier, #notif-code');
@@ -240,7 +292,11 @@
     // certains designs recreent leur panneau a chaque ouverture : on le remet a jour quand il apparait
     new MutationObserver(function () {
       var e = document.getElementById('notif-etat');
-      if (e && !e.dataset.vj) { e.dataset.vj = '1'; majNotifs(); }
+      if (e && !e.dataset.vj) {
+        e.dataset.vj = '1';
+        if (dernier && dernier.texte) { var d = dernier; afficherEtat(d.texte); majPanneau(d.abo, d.impossible); }
+        majNotifs();
+      }
       // bouton Partager a cote du premier « Voir l'offre » (la meilleure offre), au style du bouton voisin
       var v = Array.prototype.find.call(document.querySelectorAll('a'), function (a) { return /^\s*Voir l.offre/.test(a.textContent) && !a.closest('.vj-feuille'); });
       if (v && !v.parentNode.parentNode.querySelector('.vj-partager')) {
