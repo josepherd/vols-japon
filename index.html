@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vols Japon</title>
+  <meta name="description" content="Les billets Paris ⇄ Japon les moins chers pour août 2027, vérifiés deux fois par jour.">
+  <meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f141d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Vols Japon">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="tete" id="haut">
+      <div class="tete-ligne">
+        <p class="kicker">Paris ⇄ Japon · 3 adultes · valise comprise</p>
+        <button class="lien-btn" id="actualiser" type="button">Actualiser</button>
+      </div>
+      <h1>Vols Japon <span class="titre-annee">août 2027</span></h1>
+      <p class="maj" id="maj">Chargement des derniers prix…</p>
+    </header>
+
+    <p class="bandeau" id="installer" hidden>Pour l'installer : dans Safari, touche le bouton Partager (le carré avec une flèche), puis « Sur l'écran d'accueil ». Ouvre ensuite l'app depuis son icône.</p>
+    <p class="bandeau bandeau-erreur" id="erreur" hidden></p>
+
+    <section class="carte conseil" id="conseil" aria-labelledby="conseil-titre">
+      <h2 id="conseil-titre" class="sous-titre">Mon conseil après la dernière recherche</h2>
+      <div class="conseil-haut">
+        <span class="pastille" id="verdict">—</span>
+        <span class="seuil">Ton seuil : <b class="js-seuil">1 100 €</b> par personne</span>
+      </div>
+      <div class="grand" id="meilleur"><span class="grand-n">—</span></div>
+      <p class="texte-conseil" id="texte-conseil"></p>
+      <div class="actions" id="actions-conseil"></div>
+    </section>
+
+    <section class="carte notifs" id="notifs" aria-labelledby="notifs-titre">
+      <h2 id="notifs-titre">Notifications</h2>
+      <p class="petit" id="notif-etat">Je te préviens quand une offre passe sous ton seuil.</p>
+      <div class="actions">
+        <button class="btn" id="notif-activer" type="button" hidden>Activer les notifications</button>
+        <button class="btn btn-clair" id="notif-tester" type="button" hidden>Tester sur ce téléphone</button>
+      </div>
+      <div id="notif-code-bloc" hidden>
+        <p class="petit">Code de cet appareil, à envoyer une seule fois à Claude pour recevoir les alertes :</p>
+        <textarea id="notif-code" class="code" rows="3" readonly></textarea>
+        <div class="actions"><button class="btn btn-clair" id="notif-copier" type="button">Copier le code</button></div>
+      </div>
+    </section>
+
+    <section class="bloc" id="offres">
+      <h2>Les meilleures offres du moment</h2>
+      <p class="petit">Prix par personne pour l'aller et le retour, une valise en soute comprise. « Voir l'offre » ouvre la page de réservation sur Google Flights.</p>
+      <ol class="liste" id="liste-offres"></ol>
+    </section>
+
+    <section class="bloc" id="evolution">
+      <h2>Évolution du meilleur prix</h2>
+      <p class="petit">Le meilleur prix par personne de chaque recherche (vers 8 h et 20 h). La ligne en pointillés est ton seuil. Touche un point pour le détail.</p>
+      <div class="graphe" id="graphe"></div>
+      <p class="detail" id="graphe-detail"></p>
+    </section>
+
+    <section class="bloc" id="calendrier">
+      <h2>Quel jour partir</h2>
+      <p class="petit">Prix le plus bas par personne pour chaque jour de départ, en aller-retour dans la même ville, pour 13 à 16 jours. Plus la case est foncée, moins c'est cher ; la case entourée est la moins chère de la ville. Touche une case pour voir son prix. Google arrondit ces prix : ceux des offres plus haut sont vérifiés.</p>
+      <div class="graphe" id="carte-chaleur"></div>
+      <p class="detail" id="chaleur-detail"></p>
+    </section>
+
+    <footer class="pied" id="sources">
+      <p>Sites consultés : <span id="sites">—</span></p>
+      <details>
+        <summary>Comment je décide</summary>
+        <ul>
+          <li>Je cherche deux fois par jour, vers 8 h et 20 h, tous les départs entre le 27 juillet et le 18 août 2027, retour au plus tard le 31 août, pour un séjour de 13 à 16 jours.</li>
+          <li>Villes possibles : Tokyo, Osaka, Nagoya, Fukuoka et Sapporo, avec une arrivée et un retour dans la même ville ou non.</li>
+          <li>Chaque prix compte une valise en soute de 23 kg par personne. Si le tarif ne la comprend pas, j'ajoute son prix et l'offre le signale.</li>
+          <li>Sous <b class="js-seuil">1 100 €</b> par personne, je te conseille de réserver et je t'envoie une notification.</li>
+          <li>Je ne réserve et ne paie jamais rien : c'est toi qui achètes.</li>
+        </ul>
+      </details>
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
