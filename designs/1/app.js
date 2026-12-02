@@ -354,7 +354,7 @@ function feuilleOffre(o) {
   ouvrir(o.trajet || villeDe(o), c, pied);
 }
 const DECIDE = [
-  ['horloge', 'Deux recherches par jour, vers 8 h et 20 h.'],
+  ['horloge', 'Une recherche par jour, vers 8 h.'],
   ['cal', 'Départ entre le 27 juillet et le 18 août 2027, retour au plus tard le 31 août, séjour de 13 à 16 jours.'],
   ['lieu', 'Tokyo, Osaka, Nagoya, Fukuoka ou Sapporo, avec une arrivée et un retour dans la même ville ou non.'],
   ['valise', 'Une valise de 23 kg par personne est toujours comptée. Si le tarif ne la comprend pas, j\'ajoute son prix et l\'offre le signale.'],
@@ -534,7 +534,7 @@ function rendreStats() {
     ['Recherches', String(num(r.nb_recherches) ?? pts.length)], ['Sous le seuil', `${v.filter(x => x <= SEUIL).length} sur ${v.length}`], ['Depuis le', jourParis(pts[0].t)],
   ];
   dl.replaceChildren(...lignes.map(([a, b]) => { const d = el('div'); d.append(el('dt', null, a), el('dd', null, b)); return d; }));
-  $('ev-note').textContent = (pts.length < 3 ? 'La courbe se remplit à chaque recherche, vers 8 h et 20 h.' : 'Un point par recherche, vers 8 h et 20 h.') + ' Glisse le doigt dessus pour le détail.';
+  $('ev-note').textContent = (pts.length < 3 ? 'La courbe se remplit à chaque recherche, vers 8 h.' : 'Un point par recherche, vers 8 h.') + ' Glisse le doigt dessus pour le détail.';
 }
 
 function dessinerMatrice() {
