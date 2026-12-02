@@ -1,0 +1,218 @@
+// Vols Japon : reglages communs aux 7 designs (design choisi, mode clair/sombre, notifications).
+// Charge dans le <head> de chaque design, apres les balises meta : applique le mode avant l'affichage.
+(function () {
+  'use strict';
+  var D = document.documentElement;
+  var DESIGNS = [
+    ['1', 'Façon Apple, récap en haut', '#34c759', '#f2f2f7'],
+    ['2', 'Japon discret, le sceau', '#bc002d', '#f4f1ea'],
+    ['3', 'Tableau des départs', '#ffc53d', '#1c1c1e'],
+    ['4', 'Façon Apple, teinte indigo', '#3a5ccc', '#0d1b12'],
+    ['5', 'Tableau des départs animé', '#ffb43d', '#f3efe6'],
+    ['6', 'Japon discret, papier et encre', '#bc002d', '#faf8f3'],
+    ['7', 'Façon Apple, données', '#0a84ff', '#000000']
+  ];
+  var MODES = [['auto', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']];
+  var CLE_PUBLIQUE = 'BE2NpELyVds7HqaXQ5tTMBwdVq1urGdWSqbkhZNvWXuZQBpw459d-nWrmZFvEz99rX_AFGsrJSxAJkWOnu4krRQ';
+
+  function lire(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
+  function ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* navigation privee */ } }
+
+  var num = (location.pathname.match(/\/designs\/([1-7])\//) || [])[1] || '1';
+  ecrire('vj-design', num);
+  var mode = lire('vj-mode', 'auto');
+  var sombreSysteme = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+
+  // ---------- Mode clair / sombre ----------
+  function metas() {
+    var tc = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+    tc.forEach(function (m) {
+      if (m.dataset.vjMedia === undefined) { m.dataset.vjMedia = m.getAttribute('media') || ''; m.dataset.vjCouleur = m.content; }
+    });
+    var cible = null;
+    tc.forEach(function (m) { if ((mode === 'sombre' && /dark/.test(m.dataset.vjMedia)) || (mode === 'clair' && /light/.test(m.dataset.vjMedia))) cible = m.dataset.vjCouleur; });
+    tc.forEach(function (m) {
+      if (mode === 'auto' || !cible) { if (m.dataset.vjMedia) m.setAttribute('media', m.dataset.vjMedia); m.content = m.dataset.vjCouleur; }
+      else { m.removeAttribute('media'); m.content = cible; }
+    });
+    var cs = document.querySelector('meta[name="color-scheme"]');
+    if (cs) cs.content = mode === 'auto' ? 'light dark' : (mode === 'sombre' ? 'dark' : 'light');
+  }
+  function appliquerMode(m) {
+    mode = m === 'clair' || m === 'sombre' ? m : 'auto';
+    if (mode === 'auto') D.removeAttribute('data-mode'); else D.setAttribute('data-mode', mode);
+    metas();
+    if (feuille) feuille.classList.toggle('vj-sombre', estSombre());
+    window.dispatchEvent(new Event('resize')); // les graphiques se redessinent avec les bonnes couleurs
+  }
+  function estSombre() { return mode === 'sombre' || (mode === 'auto' && sombreSysteme.matches); }
+  appliquerMode(mode);
+
+  // ---------- Feuille Reglages ----------
+  var feuille = null, voile = null, dernierFocus = null;
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  var ROUAGE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+  var COCHE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function construire() {
+    voile = el('div', 'vj-voile'); voile.hidden = true;
+    feuille = el('section', 'vj-feuille'); feuille.hidden = true;
+    feuille.setAttribute('role', 'dialog'); feuille.setAttribute('aria-modal', 'true'); feuille.setAttribute('aria-labelledby', 'vj-titre');
+    var tete = el('div', 'vj-tete');
+    var ok = el('button', 'vj-ok', 'OK'); ok.type = 'button'; ok.addEventListener('click', fermer);
+    tete.append(el('span', 'vj-poignee'), el('h2', null, 'Réglages'), ok);
+    tete.querySelector('h2').id = 'vj-titre';
+    var corps = el('div', 'vj-corps');
+
+    corps.append(el('h3', null, 'Design'));
+    var liste = el('ul', 'vj-groupe');
+    DESIGNS.forEach(function (d) {
+      var li = el('li'), b = el('button', 'vj-ligne'); b.type = 'button';
+      var pastille = el('span', 'vj-pastille'); pastille.style.background = 'linear-gradient(135deg,' + d[3] + ' 50%,' + d[2] + ' 50%)';
+      var txt = el('span', 'vj-nom', d[1]);
+      var coche = el('span', 'vj-coche'); if (d[0] === num) { coche.innerHTML = COCHE; b.setAttribute('aria-current', 'true'); }
+      b.append(pastille, el('span', 'vj-num', d[0]), txt, coche);
+      b.setAttribute('aria-label', 'Design ' + d[0] + ' : ' + d[1] + (d[0] === num ? ' (actuel)' : ''));
+      b.addEventListener('click', function () { if (d[0] === num) { fermer(); return; } ecrire('vj-design', d[0]); location.href = '../' + d[0] + '/'; });
+      li.append(b); liste.append(li);
+    });
+    corps.append(liste);
+
+    corps.append(el('h3', null, 'Apparence'));
+    var seg = el('div', 'vj-seg'); seg.setAttribute('role', 'radiogroup'); seg.setAttribute('aria-label', 'Apparence');
+    MODES.forEach(function (m) {
+      var b = el('button', null, m[1]); b.type = 'button'; b.setAttribute('role', 'radio'); b.dataset.mode = m[0];
+      b.addEventListener('click', function () {
+        ecrire('vj-mode', m[0]); appliquerMode(m[0]);
+        seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-checked', String(x.dataset.mode === mode)); });
+      });
+      b.setAttribute('aria-checked', String(m[0] === mode));
+      seg.append(b);
+    });
+    corps.append(seg, el('p', 'vj-aide', 'Auto suit le réglage de l\'iPhone. Ton choix reste sur ce téléphone.'));
+
+    corps.append(el('h3', null, 'Notifications'));
+    var g = el('div', 'vj-groupe vj-notifs');
+    var etat = el('p', 'vj-etat', 'Je te préviens quand une offre passe sous ton seuil.'); etat.id = 'vj-notif-etat'; etat.setAttribute('role', 'status');
+    var actions = el('div', 'vj-actions');
+    var activer = el('button', 'vj-btn', 'Activer les notifications'); activer.type = 'button'; activer.hidden = true;
+    var tester = el('button', 'vj-btn vj-btn-clair', 'Tester sur ce téléphone'); tester.type = 'button'; tester.hidden = true;
+    actions.append(activer, tester);
+    var blocCode = el('div', 'vj-code-bloc'); blocCode.hidden = true;
+    var code = el('textarea', 'vj-code'); code.readOnly = true; code.rows = 3; code.setAttribute('aria-label', 'Code de cet appareil');
+    var copier = el('button', 'vj-btn vj-btn-clair', 'Copier le code'); copier.type = 'button';
+    blocCode.append(el('p', 'vj-aide', 'Code de cet appareil, à envoyer une seule fois à Claude pour recevoir les alertes :'), code, copier);
+    g.append(etat, actions, blocCode);
+    corps.append(g);
+
+    feuille.append(tete, corps);
+    document.body.append(voile, feuille);
+    voile.addEventListener('click', fermer);
+    feuille.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+
+    activer.addEventListener('click', function () {
+      Notification.requestPermission().then(function (perm) {
+        if (perm !== 'granted') return null;
+        return enregistrement.pushManager.getSubscription().then(function (abo) {
+          return abo || enregistrement.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: octets(CLE_PUBLIQUE) });
+        });
+      }).then(majNotifs, function (e) { etat.textContent = 'L\'activation a échoué (' + e.message + '). Réessaie dans un instant.'; });
+    });
+    tester.addEventListener('click', function () {
+      enregistrement.showNotification('Vols Japon', { body: 'Test réussi : les notifications marchent sur ce téléphone.', icon: '../../icons/icon-192.png', tag: 'test' });
+    });
+    copier.addEventListener('click', function () {
+      var fait = function (t) { copier.textContent = t; setTimeout(function () { copier.textContent = 'Copier le code'; }, 2500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(code.value).then(function () { fait('Code copié'); }, function () { code.select(); fait('Sélectionné : copie-le'); });
+      else { code.select(); fait('Sélectionné : copie-le'); }
+    });
+    feuille.vj = { etat: etat, activer: activer, tester: tester, blocCode: blocCode, code: code };
+  }
+
+  function ouvrir() {
+    if (!feuille) construire();
+    feuille.classList.toggle('vj-sombre', estSombre());
+    dernierFocus = document.activeElement;
+    voile.hidden = false; feuille.hidden = false;
+    requestAnimationFrame(function () { voile.classList.add('vj-ouvert'); feuille.classList.add('vj-ouvert'); });
+    document.body.classList.add('vj-bloque');
+    majNotifs();
+    feuille.querySelector('.vj-ok').focus();
+  }
+  function fermer() {
+    if (!feuille || feuille.hidden) return;
+    voile.classList.remove('vj-ouvert'); feuille.classList.remove('vj-ouvert');
+    document.body.classList.remove('vj-bloque');
+    var lent = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(function () { voile.hidden = true; feuille.hidden = true; }, lent ? 280 : 0);
+    if (dernierFocus && dernierFocus.focus) dernierFocus.focus();
+  }
+  window.vjOuvrirReglages = ouvrir;
+
+  // ---------- Notifications (Web Push) ----------
+  var enregistrement = null;
+  var estIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var installee = function () { return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; };
+  var pushPossible = function () { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; };
+  function octets(b64) { var p = '='.repeat((4 - b64.length % 4) % 4), brut = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(brut, function (c) { return c.charCodeAt(0); }); }
+  function codeDe(abo) { var j = abo.toJSON(); return 'VJ1.' + btoa(JSON.stringify({ endpoint: j.endpoint, keys: j.keys })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+
+  function majNotifs() {
+    if (!feuille) return;
+    var v = feuille.vj;
+    v.activer.hidden = true; v.tester.hidden = true; v.blocCode.hidden = true;
+    if (estIOS && !installee()) { v.etat.textContent = 'Sur iPhone, les notifications marchent seulement depuis l\'app installée : dans Safari, touche Partager, puis « Sur l\'écran d\'accueil », et ouvre l\'app depuis son icône.'; return; }
+    if (!pushPossible() || !enregistrement) { v.etat.textContent = 'Ce navigateur ne gère pas les notifications. Sur iPhone, il faut iOS 16.4 ou plus récent et l\'app installée sur l\'écran d\'accueil.'; return; }
+    if (Notification.permission === 'denied') { v.etat.textContent = 'Notifications refusées. Pour les autoriser : Réglages de l\'iPhone › Notifications › Vols Japon.'; return; }
+    enregistrement.pushManager.getSubscription().then(function (abo) {
+      if (Notification.permission === 'granted' && abo) {
+        v.etat.textContent = 'Notifications activées sur ce téléphone.';
+        v.tester.hidden = false; v.blocCode.hidden = false; v.code.value = codeDe(abo);
+      } else {
+        v.etat.textContent = 'Je te préviens quand une offre passe sous ton seuil. Touche le bouton, puis « Autoriser ».';
+        v.activer.hidden = false;
+      }
+    });
+  }
+
+  // ---------- Branchement dans le design ----------
+  function brancher() {
+    // bouton rouage a cote du bouton Actualiser du design (meme style)
+    var r = document.getElementById('actualiser');
+    var b = el('button', r ? r.className + ' vj-rouage' : 'vj-rouage vj-rouage-seul'); b.type = 'button';
+    b.setAttribute('aria-label', 'Réglages'); b.innerHTML = ROUAGE;
+    var svgR = r && r.querySelector('svg');
+    if (svgR) { var s = b.querySelector('svg'); s.setAttribute('width', svgR.getAttribute('width') || 22); s.setAttribute('height', svgR.getAttribute('height') || 22); }
+    b.addEventListener('click', ouvrir);
+    if (r) r.insertAdjacentElement('afterend', b); else document.body.append(b);
+
+    // les boutons de notifications du design ouvrent les reglages (les vraies notifications y sont)
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('button, a');
+      if (!t || (feuille && feuille.contains(t))) return;
+      if (/Activer les notifications/i.test(t.textContent)) { e.preventDefault(); e.stopImmediatePropagation(); ouvrir(); }
+    }, true);
+    var note = document.getElementById('notif-note');
+    if (note) note.textContent = 'Active-les depuis les réglages (le rouage en haut).';
+    Array.prototype.forEach.call(document.querySelectorAll('*'), function (n) {
+      var re = /Version d.essai/;
+      if (!re.test(n.textContent) || n.closest('.vj-feuille') || /^(HTML|BODY|SCRIPT|STYLE)$/.test(n.tagName)) return;
+      if (Array.prototype.some.call(n.children, function (c) { return re.test(c.textContent); })) return; // garde l'element le plus profond
+      var cible = n.tagName === 'A' ? n : (n.querySelector('a') || n);
+      if (n.querySelector('a') && n.tagName !== 'A') { n.textContent = ''; n.append(cible); }
+      cible.textContent = 'Design ' + num + ' · changer de design';
+      if (cible.tagName === 'A') cible.setAttribute('href', '#reglages');
+      else { cible.setAttribute('role', 'button'); cible.tabIndex = 0; }
+      cible.addEventListener('click', function (e) { e.preventDefault(); ouvrir(); });
+    });
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('../../sw.js', { scope: '../../' })
+        .then(function () { return navigator.serviceWorker.ready; })
+        .then(function (reg) { enregistrement = reg; majNotifs(); }, function () { enregistrement = null; });
+    }
+    if (location.hash === '#reglages') ouvrir();
+  }
+  if (sombreSysteme.addEventListener) sombreSysteme.addEventListener('change', function () { if (mode === 'auto') appliquerMode('auto'); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher); else brancher();
+})();

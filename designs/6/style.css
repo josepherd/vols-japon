@@ -1,3 +1,4 @@
+/* modes-forcables */
 /* Vols Japon · essai 6 « Japon discret » : papier, encre, et le rouge du drapeau pour deux choses seulement, le sceau du titre et ton seuil. */
 :root {
   --page: #f3f1ec;
@@ -26,7 +27,7 @@
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode]) {
     --page: #11100f;
     --carte: #1c1b19;
     --appui: #2c2a27;
@@ -46,6 +47,27 @@
     --ombre: none;
   }
 }
+
+  :root[data-mode="sombre"] {
+    --page: #11100f;
+    --carte: #1c1b19;
+    --appui: #2c2a27;
+    --encre: #eeebe5;
+    --encre-2: #b3aea5;
+    --encre-3: #99948b;
+    --trait: rgba(238, 235, 229, .11);
+    --trait-fort: rgba(238, 235, 229, .26);
+    --rouge: #f2545b;
+    --vert: #4dc78a;
+    --orange: #f0a43a;
+    --sur-encre: #11100f;
+    --seg: rgba(238, 235, 229, .1);
+    --pouce: #3b3935;
+    --feuille: #1c1b19;
+    --feuille-carte: #282623;
+    --ombre: none;
+  }
+
 @media (min-width: 414px) { :root { --marge: 20px; } }
 
 *, *::before, *::after { box-sizing: border-box; }

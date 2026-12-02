@@ -1,3 +1,4 @@
+/* modes-forcables */
 /* Vols Japon · essai 4 « Façon apps Apple ».
    Système iOS : grand titre, listes groupées, barre d'onglets flottante, feuille du bas.
    Identité : indigo ai-iro pour l'action, chiffres arrondis, jauge du seuil, voile coloré par le conseil. */
@@ -15,13 +16,20 @@
 --t-lt:2rem;--t-1:1.647rem;--t-2:1.294rem;--t-3:1.176rem;--t-co:.941rem;--t-sh:.882rem;--t-fn:.765rem;
 --m:16px;--r:22px;--ease:cubic-bezier(.2,.8,.2,1);--ressort:cubic-bezier(.32,.72,0,1);color-scheme:light dark}
 @media (min-width:414px){:root{--m:20px}}
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme: dark) {:root:not([data-mode]){
 --fond:#000;--carte:#1c1c1e;--carte-f:#2c2c2e;--fond-f:#1c1c1e;--encre:#f5f5f7;--encre-2:#a1a1a8;--trait:rgba(84,84,88,.65);--piste:rgba(120,120,128,.3);--gris:rgba(235,235,245,.34);--appui:rgba(255,255,255,.09);
 --accent:#8fb0ff;--accent-plein:#3d63c8;--accent-doux:rgba(143,176,255,.16);
 --vert:#30d158;--vert-vif:#30d158;--vert-doux:rgba(48,209,88,.2);
 --orange:#ff9f0a;--orange-vif:#ff9f0a;--orange-doux:rgba(255,159,10,.2);
 --rouge:#ff8780;--rouge-vif:#ff453a;--rouge-doux:rgba(255,69,58,.2);
 --verre:rgba(36,36,40,.76);--verre-trait:rgba(255,255,255,.11);--ombre:0 10px 30px rgba(0,0,0,.55);--pastille:rgba(255,255,255,.14);--wa:.22}}
+:root[data-mode="sombre"]{
+--fond:#000;--carte:#1c1c1e;--carte-f:#2c2c2e;--fond-f:#1c1c1e;--encre:#f5f5f7;--encre-2:#a1a1a8;--trait:rgba(84,84,88,.65);--piste:rgba(120,120,128,.3);--gris:rgba(235,235,245,.34);--appui:rgba(255,255,255,.09);
+--accent:#8fb0ff;--accent-plein:#3d63c8;--accent-doux:rgba(143,176,255,.16);
+--vert:#30d158;--vert-vif:#30d158;--vert-doux:rgba(48,209,88,.2);
+--orange:#ff9f0a;--orange-vif:#ff9f0a;--orange-doux:rgba(255,159,10,.2);
+--rouge:#ff8780;--rouge-vif:#ff453a;--rouge-doux:rgba(255,69,58,.2);
+--verre:rgba(36,36,40,.76);--verre-trait:rgba(255,255,255,.11);--ombre:0 10px 30px rgba(0,0,0,.55);--pastille:rgba(255,255,255,.14);--wa:.22}
 body{--v:var(--vert);--v-vif:var(--vert-vif);--v-doux:var(--vert-doux);--w:52 199 89}
 body[data-verdict=surveiller]{--v:var(--orange);--v-vif:var(--orange-vif);--v-doux:var(--orange-doux);--w:255 149 0}
 body[data-verdict=attendre]{--v:var(--rouge);--v-vif:var(--rouge-vif);--v-doux:var(--rouge-doux);--w:255 59 48}

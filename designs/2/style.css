@@ -1,3 +1,4 @@
+/* modes-forcables */
 /* Vols Japon,essai 2 « Japon discret » :papier,encre,un sceau rouge. Polices du système uniquement. */
 :root{
 --papier:#f5f2ec;
@@ -27,8 +28,8 @@
 color-scheme:light;
 }
 @media (min-resolution:2dppx){ :root{ --fil:.5px;} }
-@media (prefers-color-scheme:dark){
-:root{
+@media (prefers-color-scheme: dark) {
+:root:not([data-mode]){
 --papier:#121110;--surface:#1e1d1a;--enfonce:#2a2925;
 --encre:#eeeae2;--encre-rgb:238 234 226;--encre2:#a29c91;--encre3:#6b665e;
 --trait:#34312c;--voile:rgba(18,17,16,.84);--presse:rgba(238,234,226,.08);
@@ -37,6 +38,16 @@ color-scheme:light;
 color-scheme:dark;
 }
 }
+
+:root[data-mode="sombre"]{
+--papier:#121110;--surface:#1e1d1a;--enfonce:#2a2925;
+--encre:#eeeae2;--encre-rgb:238 234 226;--encre2:#a29c91;--encre3:#6b665e;
+--trait:#34312c;--voile:rgba(18,17,16,.84);--presse:rgba(238,234,226,.08);
+--rouge:#ff6970;--sceau:#c8102e;--vert:#5ccb8c;--orange:#f2a24a;--pouce:#45423c;
+--ombre:0 1px 3px rgba(0,0,0,.5);
+color-scheme:dark;
+}
+
 body[data-verdict="acheter"]{ --verdict:var(--vert);}
 body[data-verdict="surveiller"]{ --verdict:var(--orange);}
 body[data-verdict="attendre"]{ --verdict:var(--rouge);}
@@ -88,7 +99,8 @@ color:var(--c);font:700 var(--t-3)/1 var(--sans);letter-spacing:.01em;white-spac
 transform:rotate(-6deg);
 }
 body:not([data-verdict]) .tampon,body[data-verdict=""] .tampon{ visibility:hidden;}
-@media (prefers-color-scheme:light){ .tampon{ mix-blend-mode:multiply;opacity:.94;} }
+@media (prefers-color-scheme: light) { :root:not([data-mode]) .tampon{ mix-blend-mode:multiply;opacity:.94;} }
+ :root[data-mode="clair"] .tampon{ mix-blend-mode:multiply;opacity:.94;} 
 .tampon.presse{ animation:presse .42s cubic-bezier(.2,.9,.25,1) both;}
 @keyframes presse{
 from{ opacity:0;transform:rotate(-6deg) scale(1.35);}

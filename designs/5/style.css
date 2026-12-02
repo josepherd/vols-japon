@@ -1,3 +1,4 @@
+/* modes-forcables */
 /* Vols Japon,essai 5 :« Tableau des départs ». Volets ambrés,chiffres monospace,papier clair ou nuit d'aéroport. */
 :root {
 --bg:#f3f0e8;
@@ -31,8 +32,8 @@
 --ease-drawer:cubic-bezier(0.32,0.72,0,1);
 color-scheme:light dark;
 }
-@media (prefers-color-scheme:dark) {
-:root {
+@media (prefers-color-scheme: dark) {
+:root:not([data-mode]) {
   --bg:#0b0b0a;
   --surface:#161613;
   --raised:#23221e;
@@ -56,6 +57,31 @@ color-scheme:light dark;
   --shadow:none;
  }
 }
+
+:root[data-mode="sombre"] {
+  --bg:#0b0b0a;
+  --surface:#161613;
+  --raised:#23221e;
+  --seg-on:#3a3934;
+  --sheet:#1a1916;
+  --line:#2e2d28;
+  --text:#f3efe5;
+  --text2:#aaa599;
+  --amber:#ffb340;
+  --amber-fill:#ffb340;
+  --mix:42%;
+  --btn:#ffb340;
+  --on-btn:#1a1405;
+  --ok:#46d27a;
+  --warn:#ffa31a;
+  --bad:#ff6b5e;
+  --row-a:#262521;
+  --row-b:#1d1c19;
+  --row-text:#ffb340;
+  --row-line:rgba(0,0,0,0.6);
+  --shadow:none;
+ }
+
 
 *{box-sizing:border-box;}
 [hidden]{display:none !important;}

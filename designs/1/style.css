@@ -1,3 +1,4 @@
+/* modes-forcables */
 /* Vols Japon · essai 1 « Façon apps Apple ».
    Prix géant en chiffres arrondis, lueur en haut de la couleur du conseil, listes groupées iOS.
    Tailles iOS en rem (1rem = Body 17 pt, suit la taille du texte de l'iPhone). */
@@ -35,7 +36,7 @@
   --ressort: cubic-bezier(.32, .72, 0, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-mode]) {
     --fond: #000;
     --carte: #1c1c1e;
     --carte-appui: #2c2c2e;
@@ -57,15 +58,43 @@
     --ombre: none;
   }
 }
+
+  :root[data-mode="sombre"] {
+    --fond: #000;
+    --carte: #1c1c1e;
+    --carte-appui: #2c2c2e;
+    --texte: #fff;
+    --texte-2: #98989f;
+    --trait: rgba(84, 84, 88, .65);
+    --rempli: rgba(118, 118, 128, .24);
+    --appui: rgba(255, 255, 255, .09);
+    --curseur: #636366;
+    --teinte: #7aa2ff;
+    --bouton: #2f6be0;
+    --vert: #30d158;
+    --orange: #ff9f0a;
+    --rouge: #ff6961;
+    --vert-vif: #30d158;
+    --rouge-vif: #ff6961;
+    --verre: rgba(22, 22, 24, .74);
+    --verre-btn: rgba(58, 58, 60, .72);
+    --ombre: none;
+  }
+
 /* Lueur du haut et couleur du conseil : vert = réserve, orange = attends un peu, rouge = attends. */
 .v-acheter { --lueur: #e2f3e7; --ton: var(--vert); }
 .v-surveiller { --lueur: #fbeedc; --ton: var(--orange); }
 .v-attendre { --lueur: #fbe3e1; --ton: var(--rouge); }
 @media (prefers-color-scheme: dark) {
-  .v-acheter { --lueur: #0e2516; }
-  .v-surveiller { --lueur: #2a1d08; }
-  .v-attendre { --lueur: #2c1110; }
+  :root:not([data-mode]) .v-acheter { --lueur: #0e2516; }
+  :root:not([data-mode]) .v-surveiller { --lueur: #2a1d08; }
+  :root:not([data-mode]) .v-attendre { --lueur: #2c1110; }
 }
+
+  :root[data-mode="sombre"] .v-acheter { --lueur: #0e2516; }
+  :root[data-mode="sombre"] .v-surveiller { --lueur: #2a1d08; }
+  :root[data-mode="sombre"] .v-attendre { --lueur: #2c1110; }
+
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -321,8 +350,11 @@ button.tuile:active { transform: scale(.97); background: var(--carte-appui); }
 .feuille.ouverte { transform: none; }
 .feuille.tire { transition: none; }
 @media (prefers-color-scheme: dark) {
-  .feuille { --fond: #1c1c1e; --carte: #2c2c2e; --rempli: rgba(118, 118, 128, .32); --curseur: #48484a; background: #1c1c1e; }
+  :root:not([data-mode]) .feuille { --fond: #1c1c1e; --carte: #2c2c2e; --rempli: rgba(118, 118, 128, .32); --curseur: #48484a; background: #1c1c1e; }
 }
+
+  :root[data-mode="sombre"] .feuille { --fond: #1c1c1e; --carte: #2c2c2e; --rempli: rgba(118, 118, 128, .32); --curseur: #48484a; background: #1c1c1e; }
+
 .f-barre { position: relative; flex: none; padding: 22px 68px 10px var(--g); touch-action: none; }
 .poignee { position: absolute; top: 6px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: var(--texte-2); opacity: .4; }
 .f-barre h2 { font-size: 1.294rem; font-weight: 700; line-height: 1.25; }

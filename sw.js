@@ -1,6 +1,6 @@
 // Service worker de Vols Japon : marche hors connexion (reseau d'abord, sinon copie locale) et affiche les notifications.
-const CACHE = 'vols-japon-v1';
-const FICHIERS = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './data.json', './icons/icon-192.png', './icons/apple-touch-icon.png'];
+const CACHE = 'vols-japon-v2';
+const FICHIERS = ['./', './index.html', './manifest.webmanifest', './data.json', './commun/reglages.js', './commun/reglages.css', './designs/1/', './designs/1/style.css', './designs/1/app.js', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting()));

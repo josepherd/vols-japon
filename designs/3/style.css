@@ -1,7 +1,10 @@
+/* modes-forcables */
 /* Vols Japon, essai 3 « Tableau des départs » : panneau à volets sombre, chiffres en SF Mono, listes groupées iOS. */
 :root{color-scheme:light dark;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--t34:2rem;--t28:1.647rem;--t22:1.294rem;--t20:1.176rem;--t17:1rem;--t16:.941rem;--t15:.882rem;--t13:.765rem;--t12:.706rem;--t11:.647rem;--page:#eceef1;--verre:rgba(236,238,241,.84);--carte:#fff;--appui:#e3e6ea;--seg:#dcdfe4;--encre:#15171b;--encre-2:#575c65;--trait:#d6d9de;--fiche:#eceef1;--signal:#ffc53d;--sur-signal:#15171b;--focus:#15171b;--chaleur:#15171b;--courbe:#15171b;--ok:#14703f;--moyen:#a34600;--non:#c0281a;--pan:#17191d;--pan-2:#212429;--pan-3:#2c2f35;--pan-trait:#2c2f35;--volet-h:#2f3238;--volet-b:#272a2f;--volet-encre:#ffc53d;--pan-encre:#eeece6;--pan-encre-2:#a9adb4;--pan-ok:#3fcf83;--pan-moyen:#ffa53a;--pan-non:#ff7366;--ressort:cubic-bezier(.22,1,.36,1);--haut-seg:66px}
-@media (prefers-color-scheme:dark){:root{--page:#000;--verre:rgba(0,0,0,.8);--carte:#1a1c20;--appui:#2a2d32;--seg:#1c1e22;--encre:#f2f1ed;--encre-2:#a3a7ae;--trait:#2c2f35;--fiche:#111215;--focus:#ffc53d;--chaleur:#fff;--courbe:#ffc53d;--ok:#3fcf83;--moyen:#ffa53a;--non:#ff7366}
+@media (prefers-color-scheme: dark) {:root:not([data-mode]){--page:#000;--verre:rgba(0,0,0,.8);--carte:#1a1c20;--appui:#2a2d32;--seg:#1c1e22;--encre:#f2f1ed;--encre-2:#a3a7ae;--trait:#2c2f35;--fiche:#111215;--focus:#ffc53d;--chaleur:#fff;--courbe:#ffc53d;--ok:#3fcf83;--moyen:#ffa53a;--non:#ff7366}
 }
+:root[data-mode="sombre"]{--page:#000;--verre:rgba(0,0,0,.8);--carte:#1a1c20;--appui:#2a2d32;--seg:#1c1e22;--encre:#f2f1ed;--encre-2:#a3a7ae;--trait:#2c2f35;--fiche:#111215;--focus:#ffc53d;--chaleur:#fff;--courbe:#ffc53d;--ok:#3fcf83;--moyen:#ffa53a;--non:#ff7366}
+
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
 html{font-size:106.25%;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;background:var(--page)}
@@ -113,9 +116,12 @@ to{transform:perspective(3em) rotateX(-88deg);filter:brightness(.55)}
 .puce .i{width:15px;height:15px}
 .puce.attention{color:var(--encre)}
 .puce .mono{font-size:var(--t12)}
-@media (prefers-color-scheme:dark){.o-pp{color:var(--signal)}
-.puce{background:var(--appui)}
+@media (prefers-color-scheme: dark) {:root:not([data-mode]) .o-pp{color:var(--signal)}
+:root:not([data-mode]) .puce{background:var(--appui)}
 }
+:root[data-mode="sombre"] .o-pp{color:var(--signal)}
+:root[data-mode="sombre"] .puce{background:var(--appui)}
+
 .squelette{display:grid;grid-template-columns:4.4rem 1fr 3.5rem;gap:12px;padding:16px;height:76px}
 .squelette span{height:14px;border-radius:4px;background:var(--appui)}
 .vide{padding:24px 16px;color:var(--encre-2);font-size:var(--t15);text-align:center}
@@ -135,9 +141,12 @@ to{transform:perspective(3em) rotateX(-88deg);filter:brightness(.55)}
 .g-pt{fill:var(--carte);stroke:var(--courbe);stroke-width:2}
 .g-curseur line{stroke:var(--encre-2);stroke-dasharray:2 3}
 .g-curseur circle{fill:var(--signal);stroke:var(--encre);stroke-width:2}
-@media (prefers-color-scheme:dark){.g-curseur circle{stroke:var(--page)}
-.g-zone{opacity:.12}
+@media (prefers-color-scheme: dark) {:root:not([data-mode]) .g-curseur circle{stroke:var(--page)}
+:root:not([data-mode]) .g-zone{opacity:.12}
 }
+:root[data-mode="sombre"] .g-curseur circle{stroke:var(--page)}
+:root[data-mode="sombre"] .g-zone{opacity:.12}
+
 .lecture{padding:12px 16px 0;font-size:var(--t15)}
 .lecture b{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .lecture p + p{color:var(--encre-2)}
