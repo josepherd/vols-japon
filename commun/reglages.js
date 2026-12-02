@@ -52,7 +52,9 @@
   var feuille = null, voile = null, dernierFocus = null;
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   var ROUAGE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
-  var COCHE = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var PARTAGE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>';
+  var LISTE = ['Billets achetés pour les 3', 'Formalités d\'entrée vérifiées (diplomatie.gouv.fr)', 'Passeports valides pour tout le séjour', 'Logements réservés', 'Assurance voyage (santé à l\'étranger)', 'Visit Japan Web rempli (arrivée et douane)', 'eSIM ou carte SIM japonaise', 'Pass de train ou carte Suica / ICOCA', 'Carte bancaire sans frais à l\'étranger et quelques yens', 'Adaptateur de prise (type A)'];
+  var COCHE ='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   function construire() {
     voile = el('div', 'vj-voile'); voile.hidden = true;
@@ -104,6 +106,16 @@
     blocCode.append(el('p', 'vj-aide', 'Code de cet appareil, à envoyer une seule fois à Claude pour recevoir les alertes :'), code, copier);
     g.append(etat, actions, blocCode);
     corps.append(g);
+
+    corps.append(el('h3', null, 'Préparer le voyage'));
+    var faits = JSON.parse(lire('vj-checklist', '[]'));
+    var cl = el('ul', 'vj-groupe vj-liste');
+    LISTE.forEach(function (t) {
+      var li = el('li'), lab = el('label', 'vj-case'), c = el('input'); c.type = 'checkbox'; c.checked = faits.indexOf(t) >= 0;
+      c.addEventListener('change', function () { faits = faits.filter(function (x) { return x !== t; }); if (c.checked) faits.push(t); ecrire('vj-checklist', JSON.stringify(faits)); });
+      lab.append(c, el('span', null, t)); li.append(lab); cl.append(li);
+    });
+    corps.append(cl, el('p', 'vj-aide', 'Coché sur ce téléphone seulement.'));
 
     feuille.append(tete, corps);
     document.body.append(voile, feuille);
@@ -194,6 +206,17 @@
     });
   }
 
+  // ---------- Partager la meilleure offre (feuille de partage de l'iPhone) ----------
+  function partager() {
+    fetch('../../data.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+      var o = d.offres && d.offres[0];
+      if (!o) return;
+      var texte = 'Vols Japon : ' + o.trajet + ', ' + o.dates + ' (' + o.jours + ' jours), ' + o.prix_pp + ' € par personne valise comprise, ' + o.compagnie + ', ' + o.escales + '.';
+      if (navigator.share) navigator.share({ title: 'Vols Japon', text: texte, url: o.lien }).catch(function () { /* partage annule */ });
+      else if (navigator.clipboard) navigator.clipboard.writeText(texte + ' ' + o.lien).then(function () { alert('Offre copiée : colle-la dans ta conversation.'); });
+    });
+  }
+
   // ---------- Branchement dans le design ----------
   function brancher() {
     // bouton rouage a cote du bouton Actualiser du design (meme style)
@@ -218,6 +241,17 @@
     new MutationObserver(function () {
       var e = document.getElementById('notif-etat');
       if (e && !e.dataset.vj) { e.dataset.vj = '1'; majNotifs(); }
+      // bouton Partager a cote du premier « Voir l'offre » (la meilleure offre), au style du bouton voisin
+      var v = Array.prototype.find.call(document.querySelectorAll('a'), function (a) { return /^\s*Voir l.offre/.test(a.textContent) && !a.closest('.vj-feuille'); });
+      if (v && !v.parentNode.parentNode.querySelector('.vj-partager')) {
+        var voisin = v.nextElementSibling || v;
+        // boutons deja empiles : Partager s'ajoute a la pile ; boutons cote a cote : sur sa propre ligne en dessous
+        var empiles = voisin !== v && voisin.offsetTop > v.offsetTop + 5;
+        var p = el('button', voisin.className + ' vj-partager' + (empiles ? ' vj-dans-pile' : '')); p.type = 'button';
+        p.innerHTML = PARTAGE; p.append(' Partager'); p.setAttribute('aria-label', 'Partager la meilleure offre');
+        p.addEventListener('click', partager);
+        if (empiles) v.parentNode.append(p); else v.parentNode.insertAdjacentElement('afterend', p);
+      }
     }).observe(document.body, { childList: true, subtree: true });
     if (!('serviceWorker' in navigator)) majNotifs();
     Array.prototype.forEach.call(document.querySelectorAll('*'), function (n) {
