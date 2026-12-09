@@ -1,29 +1,95 @@
 {
   "releve": [
     {
-      "maj": "2026-12-08T08:49:00.000Z",
+      "maj": "2026-12-09T10:20:55.572Z",
       "verdict": "acheter",
       "titre": "Bonne affaire : je te conseille de la prendre",
-      "conseil": "Paris ⇄ Nagoya du 16 au 31 août avec Korean Air : 990 € par personne, valise comprise (2 969 € pour vous 3, chez Flightnetwork). C'est sous ton seuil de 1 100 € : je te conseille de réserver. En hausse de 2 € depuis la recherche précédente. Attention : retour de 29 h 20, avec une longue escale. Le calendrier de Google ne chargeait plus les prix de juillet-août dans le navigateur caché : lu avec une page par durée et une capture d'écran pour forcer le chargement (script calendrier.js à réparer).",
-      "meilleur_pp": 990,
-      "meilleur_total": 2969,
-      "trajet": "Paris ⇄ Nagoya",
-      "dates": "16 → 31 août",
+      "conseil": "Paris → Osaka, Tokyo → Paris du 11 au 25 août avec Korean Air : 1 037 € par personne, valise comprise (3 112 € pour vous 3, chez Google Flights (prix affiché)). C'est sous ton seuil de 1 100 € : je te conseille de réserver. En hausse de 47 € depuis la recherche précédente. Google ne charge plus d'emblée les prix de juillet-août 2027 dans son calendrier : il a fallu changer de mois à la main ; Nagoya sans prix pour fin juillet.",
+      "meilleur_pp": 1037,
+      "meilleur_total": 3112,
+      "trajet": "Paris → Osaka, Tokyo → Paris",
+      "dates": "11 → 25 août",
       "compagnie": "Korean Air",
-      "vendeur": "Flightnetwork",
-      "lien": "https://www.google.com/travel/flights/booking?tfs=CBwQAhplEgoyMDI3LTA4LTE2Ih8KA0NERxIKMjAyNy0wOC0xNhoDSUNOKgJLRTIDOTA0Ih8KA0lDThIKMjAyNy0wOC0xNxoDTkdPKgJLRTIDNzQ3agwIAhIIL20vMDVxdGpyBwgBEgNOR08aZRIKMjAyNy0wOC0zMSIfCgNOR08SCjIwMjctMDgtMzEaA0lDTioCS0UyAzc0OCIfCgNJQ04SCjIwMjctMDktMDEaA0NERyoCS0UyAzkwM2oHCAESA05HT3IMCAISCC9tLzA1cXRqQAFAAUABSAFwAYIBCwj___________8BmAEB&tfu=CnhDalJJZGxGWFFtdFJVRTluV2xWQlEzQTFhWGRDUnkwdExTMHRMUzB0ZDJaaWMyY3hNMEZCUVVGQlIzTllkeTFuUzI5elp6WkJFZzFMUlRjME9IeExSVGt3TXlNeUdnc0k3SVFURUFJYUEwVlZVamdjY01iWEZBPT0SAggAIgYKATAKATE&hl=fr&gl=FR&curr=EUR",
-      "evolution_pp": 2,
+      "vendeur": "Google Flights (prix affiché)",
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTExagwIAhIIL20vMDVxdGpyDAgDEggvbS8wZHF5dxooEgoyMDI3LTA4LTI1agwIAxIIL20vMDdkZmtyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAw&hl=fr&gl=FR&curr=EUR",
+      "evolution_pp": 47,
       "plus_bas_pp": 983,
-      "nb_recherches": 9,
-      "sites": "Google Flights et les agences qu'il compare (lastminute, Mytrip, Expedia…) : ok · Kayak : ok · Kiwi.com : ok · Trip.com : erreur (redirigé vers la version mobile, aucune offre lue) · Skyscanner : non utilisé, il bloque les robots (CAPTCHA)",
+      "nb_recherches": 10,
+      "sites": "Google Flights et les agences qu'il compare (lastminute, Mytrip, Expedia…) : ok · Kayak : ok · Kiwi.com : ok · Trip.com : ok · Skyscanner : non utilisé, il bloque les robots (CAPTCHA)",
       "prochaine": "demain matin vers 8 h"
     }
   ],
   "offres": [
     {
       "rang": 1,
-      "trajet": "Paris ⇄ Nagoya",
-      "ville_arrivee": "Nagoya",
+      "trajet": "Paris → Osaka, Tokyo → Paris",
+      "ville_arrivee": "Osaka",
+      "ville_retour": "Tokyo",
+      "aller": "2027-08-11",
+      "retour": "2027-08-25",
+      "jours": 14,
+      "dates": "11 → 25 août",
+      "compagnie": "Korean Air",
+      "escales": "1 escale (Séoul)",
+      "vol_aller": "",
+      "duree_aller": "",
+      "vol_retour": "",
+      "duree_retour": "",
+      "alerte": "",
+      "prix_pp": 1037,
+      "prix_total": 3112,
+      "vendeur": "Google Flights (prix affiché)",
+      "prix_compagnie_pp": null,
+      "valise": "incluse (habituel chez cette compagnie, à vérifier)",
+      "frais_valise_pp": 0,
+      "avis_google": "",
+      "kayak_pp": null,
+      "kayak_valise": "",
+      "kiwi_pp": null,
+      "kiwi_note": "",
+      "trip_pp": null,
+      "trip_note": "",
+      "favori": false,
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTExagwIAhIIL20vMDVxdGpyDAgDEggvbS8wZHF5dxooEgoyMDI3LTA4LTI1agwIAxIIL20vMDdkZmtyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAw&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-OSA/2027-08-11/TYO-PAR/2027-08-25/3adults?sort=price_a"
+    },
+    {
+      "rang": 2,
+      "trajet": "Paris → Tokyo, Nagoya → Paris",
+      "ville_arrivee": "Tokyo",
+      "ville_retour": "Nagoya",
+      "aller": "2027-08-17",
+      "retour": "2027-08-31",
+      "jours": 14,
+      "dates": "17 → 31 août",
+      "compagnie": "Korean Air",
+      "escales": "1 escale (Séoul)",
+      "vol_aller": "",
+      "duree_aller": "",
+      "vol_retour": "",
+      "duree_retour": "",
+      "alerte": "",
+      "prix_pp": 1040,
+      "prix_total": 3119,
+      "vendeur": "Google Flights (prix affiché)",
+      "prix_compagnie_pp": null,
+      "valise": "incluse (habituel chez cette compagnie, à vérifier)",
+      "frais_valise_pp": 0,
+      "avis_google": "",
+      "kayak_pp": null,
+      "kayak_valise": "",
+      "kiwi_pp": null,
+      "kiwi_note": "",
+      "trip_pp": null,
+      "trip_note": "",
+      "favori": false,
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTE3agwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxojEgoyMDI3LTA4LTMxagcIARIDTkdPcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQM&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-17/NGO-PAR/2027-08-31/3adults?sort=price_a"
+    },
+    {
+      "rang": 3,
+      "trajet": "Paris → Tokyo, Nagoya → Paris",
+      "ville_arrivee": "Tokyo",
       "ville_retour": "Nagoya",
       "aller": "2027-08-16",
       "retour": "2027-08-31",
@@ -31,37 +97,37 @@
       "dates": "16 → 31 août",
       "compagnie": "Korean Air",
       "escales": "1 escale (Séoul)",
-      "vol_aller": "lun. 16 août · 19:10 CDG → 18:00 (+1 j) NGO",
-      "duree_aller": "15 h 50",
-      "vol_retour": "mar. 31 août · 19:00 NGO → 17:20 (+1 j) CDG",
-      "duree_retour": "29 h 20",
-      "alerte": "Retour de 29 h 20, avec une longue escale",
-      "prix_pp": 990,
-      "prix_total": 2969,
-      "vendeur": "Flightnetwork",
-      "prix_compagnie_pp": 1040,
-      "valise": "incluse",
+      "vol_aller": "",
+      "duree_aller": "",
+      "vol_retour": "",
+      "duree_retour": "",
+      "alerte": "",
+      "prix_pp": 1040,
+      "prix_total": 3119,
+      "vendeur": "Google Flights (prix affiché)",
+      "prix_compagnie_pp": null,
+      "valise": "incluse (habituel chez cette compagnie, à vérifier)",
       "frais_valise_pp": 0,
       "avis_google": "",
-      "kayak_pp": 986,
-      "kayak_valise": "valise incluse",
-      "kiwi_pp": 1274,
-      "kiwi_note": "valise ajoutée (estimation), correspondance à faire soi-même",
+      "kayak_pp": null,
+      "kayak_valise": "",
+      "kiwi_pp": null,
+      "kiwi_note": "",
       "trip_pp": null,
       "trip_note": "",
       "favori": false,
-      "lien": "https://www.google.com/travel/flights/booking?tfs=CBwQAhplEgoyMDI3LTA4LTE2Ih8KA0NERxIKMjAyNy0wOC0xNhoDSUNOKgJLRTIDOTA0Ih8KA0lDThIKMjAyNy0wOC0xNxoDTkdPKgJLRTIDNzQ3agwIAhIIL20vMDVxdGpyBwgBEgNOR08aZRIKMjAyNy0wOC0zMSIfCgNOR08SCjIwMjctMDgtMzEaA0lDTioCS0UyAzc0OCIfCgNJQ04SCjIwMjctMDktMDEaA0NERyoCS0UyAzkwM2oHCAESA05HT3IMCAISCC9tLzA1cXRqQAFAAUABSAFwAYIBCwj___________8BmAEB&tfu=CnhDalJJZGxGWFFtdFJVRTluV2xWQlEzQTFhWGRDUnkwdExTMHRMUzB0ZDJaaWMyY3hNMEZCUVVGQlIzTllkeTFuUzI5elp6WkJFZzFMUlRjME9IeExSVGt3TXlNeUdnc0k3SVFURUFJYUEwVlZVamdjY01iWEZBPT0SAggAIgYKATAKATE&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-NGO/2027-08-16/2027-08-31/3adults?sort=price_a"
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTE2agwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxojEgoyMDI3LTA4LTMxagcIARIDTkdPcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQM&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-16/NGO-PAR/2027-08-31/3adults?sort=price_a"
     },
     {
-      "rang": 2,
-      "trajet": "Paris ⇄ Nagoya",
-      "ville_arrivee": "Nagoya",
-      "ville_retour": "Nagoya",
-      "aller": "2027-08-15",
-      "retour": "2027-08-31",
-      "jours": 16,
-      "dates": "15 → 31 août",
+      "rang": 4,
+      "trajet": "Paris → Tokyo, Osaka → Paris",
+      "ville_arrivee": "Tokyo",
+      "ville_retour": "Osaka",
+      "aller": "2027-08-11",
+      "retour": "2027-08-25",
+      "jours": 14,
+      "dates": "11 → 25 août",
       "compagnie": "Korean Air",
       "escales": "1 escale (Séoul)",
       "vol_aller": "",
@@ -83,117 +149,51 @@
       "trip_pp": null,
       "trip_note": "",
       "favori": false,
-      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTA4LTE1agwIAhIIL20vMDVxdGpyBwgBEgNOR08aIxIKMjAyNy0wOC0zMWoHCAESA05HT3IMCAISCC9tLzA1cXRqQAFAAUABSAFwAYIBCwj___________8BmAEB&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-NGO/2027-08-15/2027-08-31/3adults?sort=price_a"
-    },
-    {
-      "rang": 3,
-      "trajet": "Paris → Tokyo, Nagoya → Paris",
-      "ville_arrivee": "Tokyo",
-      "ville_retour": "Nagoya",
-      "aller": "2027-08-18",
-      "retour": "2027-08-31",
-      "jours": 13,
-      "dates": "18 → 31 août",
-      "compagnie": "Korean Air",
-      "escales": "1 escale (Séoul)",
-      "vol_aller": "mer. 18 août · 19:10 CDG → 18:25 (+1 j) NRT",
-      "duree_aller": "16 h 15",
-      "vol_retour": "mar. 31 août · 19:00 NGO → 17:20 (+1 j) CDG",
-      "duree_retour": "29 h 20",
-      "alerte": "Retour de 29 h 20, avec une longue escale",
-      "prix_pp": 1055,
-      "prix_total": 3165,
-      "vendeur": "Justfly.com",
-      "prix_compagnie_pp": null,
-      "valise": "incluse",
-      "frais_valise_pp": 0,
-      "avis_google": "",
-      "kayak_pp": null,
-      "kayak_valise": "",
-      "kiwi_pp": null,
-      "kiwi_note": "",
-      "trip_pp": null,
-      "trip_note": "",
-      "favori": false,
-      "lien": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpqEgoyMDI3LTA4LTE4Ih8KA0NERxIKMjAyNy0wOC0xOBoDSUNOKgJLRTIDOTA0Ih8KA0lDThIKMjAyNy0wOC0xORoDTlJUKgJLRTIDNzE1agwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxplEgoyMDI3LTA4LTMxIh8KA05HTxIKMjAyNy0wOC0zMRoDSUNOKgJLRTIDNzQ4Ih8KA0lDThIKMjAyNy0wOS0wMRoDQ0RHKgJLRTIDOTAzagcIARIDTkdPcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQM&tfu=CnRDalJJTjNWRGJHTTFVR2g1ZFRSQlEyOVVORkZDUnkwdExTMHRMWGRpWW5JeE1pMXVNVUZCUVVGQlIzTllkMTlyUWxNMlFqaEJFZ3RMUlRjME9IeExSVGt3TXhvTENPeUVFeEFDR2dORlZWSTRISERHMXhRPRICCAAiBgoBMRIBMA&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-18/NGO-PAR/2027-08-31/3adults?sort=price_a"
-    },
-    {
-      "rang": 4,
-      "trajet": "Paris ⇄ Tokyo",
-      "ville_arrivee": "Tokyo",
-      "ville_retour": "Tokyo",
-      "aller": "2027-08-14",
-      "retour": "2027-08-30",
-      "jours": 16,
-      "dates": "14 → 30 août",
-      "compagnie": "China Southern",
-      "escales": "1 escale (Canton)",
-      "vol_aller": "",
-      "duree_aller": "",
-      "vol_retour": "",
-      "duree_retour": "",
-      "alerte": "",
-      "prix_pp": 1061,
-      "prix_total": 3182,
-      "vendeur": "Google Flights (prix affiché)",
-      "prix_compagnie_pp": null,
-      "valise": "incluse (habituel chez cette compagnie, à vérifier)",
-      "frais_valise_pp": 0,
-      "avis_google": "",
-      "kayak_pp": null,
-      "kayak_valise": "",
-      "kiwi_pp": null,
-      "kiwi_note": "",
-      "trip_pp": null,
-      "trip_note": "",
-      "favori": false,
-      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTE0agwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxooEgoyMDI3LTA4LTMwagwIAxIIL20vMDdkZmtyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAQ&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-14/2027-08-30/3adults?sort=price_a"
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTExagwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxooEgoyMDI3LTA4LTI1agwIAxIIL20vMGRxeXdyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAw&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-11/OSA-PAR/2027-08-25/3adults?sort=price_a"
     },
     {
       "rang": 5,
       "trajet": "Paris ⇄ Tokyo",
       "ville_arrivee": "Tokyo",
       "ville_retour": "Tokyo",
-      "aller": "2027-08-15",
-      "retour": "2027-08-30",
+      "aller": "2027-08-16",
+      "retour": "2027-08-31",
       "jours": 15,
-      "dates": "15 → 30 août",
-      "compagnie": "China Southern",
-      "escales": "1 escale (Canton)",
-      "vol_aller": "",
-      "duree_aller": "",
-      "vol_retour": "",
-      "duree_retour": "",
-      "alerte": "",
-      "prix_pp": 1061,
-      "prix_total": 3182,
-      "vendeur": "Google Flights (prix affiché)",
+      "dates": "16 → 31 août",
+      "compagnie": "Vietnam Airlines",
+      "escales": "1 escale (Séoul)",
+      "vol_aller": "lun. 16 août · 14:00 CDG → 15:05 (+1 j) HND",
+      "duree_aller": "18 h 05",
+      "vol_retour": "mar. 31 août · 16:35 HND → 07:00 (+1 j) CDG",
+      "duree_retour": "21 h 25",
+      "alerte": "Valise non comprise : 160 € ajoutés par personne (estimation)",
+      "prix_pp": 1132,
+      "prix_total": 3396,
+      "vendeur": "BudgetAir",
       "prix_compagnie_pp": null,
-      "valise": "incluse (habituel chez cette compagnie, à vérifier)",
-      "frais_valise_pp": 0,
+      "valise": "ajoutée (estimation)",
+      "frais_valise_pp": 160,
       "avis_google": "",
-      "kayak_pp": null,
-      "kayak_valise": "",
-      "kiwi_pp": null,
-      "kiwi_note": "",
-      "trip_pp": null,
-      "trip_note": "",
+      "kayak_pp": 979,
+      "kayak_valise": "valise incluse",
+      "kiwi_pp": 1163,
+      "kiwi_note": "valise incluse, correspondance à faire soi-même",
+      "trip_pp": 980,
+      "trip_note": "valise incluse, Vietnam Airlines",
       "favori": false,
-      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTE1agwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxooEgoyMDI3LTA4LTMwagwIAxIIL20vMDdkZmtyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAQ&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-15/2027-08-30/3adults?sort=price_a"
+      "lien": "https://www.google.com/travel/flights/booking?tfs=CBwQAhppEgoyMDI3LTA4LTE2Ih4KA0NERxIKMjAyNy0wOC0xNhoDSEFOKgJWTjICMTgiHwoDSEFOEgoyMDI3LTA4LTE3GgNITkQqAlZOMgMzODRqDAgCEggvbS8wNXF0anIMCAMSCC9tLzA3ZGZrGmkSCjIwMjctMDgtMzEiHwoDSE5EEgoyMDI3LTA4LTMxGgNIQU4qAlZOMgMzODUiHgoDSEFOEgoyMDI3LTA4LTMxGgNDREcqAlZOMgIxOWoMCAMSCC9tLzA3ZGZrcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQE&tfu=CnRDalJJVWxoS2NEVmlaRjg0VlhOQlJGcEhPR2RDUnkwdExTMHRMUzB0ZDJaalpHTXhNa0ZCUVVGQlIzTmFTM1JGVFRoUFYxRkJFZ3BXVGpNNE5YeFdUakU1R2dzSXhlVVJFQUlhQTBWVlVqZ2NjTE9yRXc9PRICCAAiAwoBMQ&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-16/2027-08-31/3adults?sort=price_a"
     },
     {
       "rang": 6,
-      "trajet": "Paris → Tokyo, Osaka → Paris",
-      "ville_arrivee": "Tokyo",
-      "ville_retour": "Osaka",
-      "aller": "2027-08-11",
-      "retour": "2027-08-26",
-      "jours": 15,
-      "dates": "11 → 26 août",
+      "trajet": "Paris → Nagoya, Tokyo → Paris",
+      "ville_arrivee": "Nagoya",
+      "ville_retour": "Tokyo",
+      "aller": "2027-08-17",
+      "retour": "2027-08-31",
+      "jours": 14,
+      "dates": "17 → 31 août",
       "compagnie": "Korean Air",
       "escales": "1 escale (Séoul)",
       "vol_aller": "",
@@ -201,8 +201,8 @@
       "vol_retour": "",
       "duree_retour": "",
       "alerte": "",
-      "prix_pp": 1089,
-      "prix_total": 3267,
+      "prix_pp": 1134,
+      "prix_total": 3403,
       "vendeur": "Google Flights (prix affiché)",
       "prix_compagnie_pp": null,
       "valise": "incluse (habituel chez cette compagnie, à vérifier)",
@@ -215,8 +215,8 @@
       "trip_pp": null,
       "trip_note": "",
       "favori": false,
-      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA4LTExagwIAhIIL20vMDVxdGpyDAgDEggvbS8wN2RmaxooEgoyMDI3LTA4LTI2agwIAxIIL20vMGRxeXdyDAgCEggvbS8wNXF0akABQAFAAUgBcAGCAQsI____________AZgBAw&hl=fr&gl=FR&curr=EUR",
-      "lien_kayak": "https://www.kayak.fr/flights/PAR-TYO/2027-08-11/OSA-PAR/2027-08-26/3adults?sort=price_a"
+      "lien": "https://www.google.com/travel/flights/search?tfs=CBwQAhojEgoyMDI3LTA4LTE3agwIAhIIL20vMDVxdGpyBwgBEgNOR08aKBIKMjAyNy0wOC0zMWoMCAMSCC9tLzA3ZGZrcgwIAhIIL20vMDVxdGpAAUABQAFIAXABggELCP___________wGYAQM&hl=fr&gl=FR&curr=EUR",
+      "lien_kayak": "https://www.kayak.fr/flights/PAR-NGO/2027-08-17/TYO-PAR/2027-08-31/3adults?sort=price_a"
     }
   ],
   "historique": [
@@ -282,6 +282,13 @@
       "trajet": "Paris ⇄ Nagoya",
       "dates": "16 → 31 août",
       "verdict": "acheter"
+    },
+    {
+      "date": "2026-12-09T10:20:55.572Z",
+      "meilleur_pp": 1037,
+      "trajet": "Paris → Osaka, Tokyo → Paris",
+      "dates": "11 → 25 août",
+      "verdict": "acheter"
     }
   ],
   "calendrier": [
@@ -294,8 +301,8 @@
     {
       "ville": "Tokyo",
       "depart": "2027-07-28",
-      "prix_pp": 1283,
-      "jours": 13
+      "prix_pp": 1270,
+      "jours": 15
     },
     {
       "ville": "Tokyo",
@@ -312,26 +319,26 @@
     {
       "ville": "Tokyo",
       "depart": "2027-07-31",
-      "prix_pp": 1330,
+      "prix_pp": 1377,
       "jours": 16
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-01",
-      "prix_pp": 1253,
+      "prix_pp": 1250,
       "jours": 16
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-02",
-      "prix_pp": 1253,
+      "prix_pp": 1250,
       "jours": 15
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-03",
-      "prix_pp": 1280,
-      "jours": 13
+      "prix_pp": 1250,
+      "jours": 16
     },
     {
       "ville": "Tokyo",
@@ -342,13 +349,13 @@
     {
       "ville": "Tokyo",
       "depart": "2027-08-05",
-      "prix_pp": 1280,
+      "prix_pp": 1277,
       "jours": 14
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-06",
-      "prix_pp": 1253,
+      "prix_pp": 1250,
       "jours": 13
     },
     {
@@ -360,8 +367,8 @@
     {
       "ville": "Tokyo",
       "depart": "2027-08-08",
-      "prix_pp": 1280,
-      "jours": 15
+      "prix_pp": 1277,
+      "jours": 16
     },
     {
       "ville": "Tokyo",
@@ -378,13 +385,13 @@
     {
       "ville": "Tokyo",
       "depart": "2027-08-11",
-      "prix_pp": 1087,
-      "jours": 13
+      "prix_pp": 1037,
+      "jours": 14
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-12",
-      "prix_pp": 1233,
+      "prix_pp": 1183,
       "jours": 13
     },
     {
@@ -402,20 +409,20 @@
     {
       "ville": "Tokyo",
       "depart": "2027-08-15",
-      "prix_pp": 1060,
-      "jours": 15
+      "prix_pp": 1037,
+      "jours": 16
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-16",
-      "prix_pp": 1060,
-      "jours": 14
+      "prix_pp": 1037,
+      "jours": 15
     },
     {
       "ville": "Tokyo",
       "depart": "2027-08-17",
-      "prix_pp": 1060,
-      "jours": 13
+      "prix_pp": 1037,
+      "jours": 14
     },
     {
       "ville": "Tokyo",
@@ -563,36 +570,6 @@
     },
     {
       "ville": "Nagoya",
-      "depart": "2027-07-27",
-      "prix_pp": 1240,
-      "jours": 13
-    },
-    {
-      "ville": "Nagoya",
-      "depart": "2027-07-28",
-      "prix_pp": 1237,
-      "jours": 15
-    },
-    {
-      "ville": "Nagoya",
-      "depart": "2027-07-29",
-      "prix_pp": 1350,
-      "jours": 13
-    },
-    {
-      "ville": "Nagoya",
-      "depart": "2027-07-30",
-      "prix_pp": 1363,
-      "jours": 13
-    },
-    {
-      "ville": "Nagoya",
-      "depart": "2027-07-31",
-      "prix_pp": 1290,
-      "jours": 16
-    },
-    {
-      "ville": "Nagoya",
       "depart": "2027-08-01",
       "prix_pp": 1240,
       "jours": 15
@@ -624,7 +601,7 @@
     {
       "ville": "Nagoya",
       "depart": "2027-08-06",
-      "prix_pp": 1360,
+      "prix_pp": 1333,
       "jours": 14
     },
     {
@@ -642,8 +619,8 @@
     {
       "ville": "Nagoya",
       "depart": "2027-08-09",
-      "prix_pp": 1287,
-      "jours": 15
+      "prix_pp": 1333,
+      "jours": 14
     },
     {
       "ville": "Nagoya",
@@ -708,31 +685,31 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-07-28",
-      "prix_pp": 1277,
-      "jours": 14
+      "prix_pp": 1260,
+      "jours": 15
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-07-29",
-      "prix_pp": 1310,
+      "prix_pp": 1357,
       "jours": 14
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-07-30",
-      "prix_pp": 1367,
+      "prix_pp": 1363,
       "jours": 13
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-07-31",
-      "prix_pp": 1430,
-      "jours": 13
+      "prix_pp": 1453,
+      "jours": 16
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-01",
-      "prix_pp": 1380,
+      "prix_pp": 1433,
       "jours": 14
     },
     {
@@ -756,7 +733,7 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-08-05",
-      "prix_pp": 1423,
+      "prix_pp": 1420,
       "jours": 13
     },
     {
@@ -768,7 +745,7 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-08-07",
-      "prix_pp": 1497,
+      "prix_pp": 1487,
       "jours": 13
     },
     {
@@ -780,7 +757,7 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-08-09",
-      "prix_pp": 1313,
+      "prix_pp": 1357,
       "jours": 13
     },
     {
@@ -792,7 +769,7 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-08-11",
-      "prix_pp": 1083,
+      "prix_pp": 1280,
       "jours": 13
     },
     {
@@ -804,73 +781,73 @@
     {
       "ville": "Fukuoka",
       "depart": "2027-08-13",
-      "prix_pp": 1157,
-      "jours": 13
+      "prix_pp": 1330,
+      "jours": 16
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-14",
-      "prix_pp": 1253,
+      "prix_pp": 1393,
       "jours": 16
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-15",
-      "prix_pp": 1240,
+      "prix_pp": 1083,
       "jours": 16
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-16",
-      "prix_pp": 1240,
+      "prix_pp": 1083,
       "jours": 15
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-17",
-      "prix_pp": 1240,
+      "prix_pp": 1083,
       "jours": 14
     },
     {
       "ville": "Fukuoka",
       "depart": "2027-08-18",
-      "prix_pp": 1233,
+      "prix_pp": 1083,
       "jours": 13
     },
     {
       "ville": "Sapporo",
       "depart": "2027-07-27",
       "prix_pp": 1297,
-      "jours": 14
+      "jours": 15
     },
     {
       "ville": "Sapporo",
       "depart": "2027-07-28",
       "prix_pp": 1297,
-      "jours": 13
+      "jours": 14
     },
     {
       "ville": "Sapporo",
       "depart": "2027-07-29",
-      "prix_pp": 1347,
+      "prix_pp": 1373,
       "jours": 13
     },
     {
       "ville": "Sapporo",
       "depart": "2027-07-30",
-      "prix_pp": 1347,
+      "prix_pp": 1450,
       "jours": 13
     },
     {
       "ville": "Sapporo",
       "depart": "2027-07-31",
-      "prix_pp": 1513,
-      "jours": 13
+      "prix_pp": 1537,
+      "jours": 16
     },
     {
       "ville": "Sapporo",
       "depart": "2027-08-01",
-      "prix_pp": 1407,
+      "prix_pp": 1460,
       "jours": 16
     },
     {
@@ -918,7 +895,7 @@
     {
       "ville": "Sapporo",
       "depart": "2027-08-09",
-      "prix_pp": 1320,
+      "prix_pp": 1363,
       "jours": 13
     },
     {
@@ -942,7 +919,7 @@
     {
       "ville": "Sapporo",
       "depart": "2027-08-13",
-      "prix_pp": 1353,
+      "prix_pp": 1040,
       "jours": 13
     },
     {
@@ -954,25 +931,25 @@
     {
       "ville": "Sapporo",
       "depart": "2027-08-15",
-      "prix_pp": 1040,
+      "prix_pp": 1090,
       "jours": 16
     },
     {
       "ville": "Sapporo",
       "depart": "2027-08-16",
-      "prix_pp": 1090,
+      "prix_pp": 1137,
       "jours": 15
     },
     {
       "ville": "Sapporo",
       "depart": "2027-08-17",
-      "prix_pp": 1090,
-      "jours": 14
+      "prix_pp": 1150,
+      "jours": 13
     },
     {
       "ville": "Sapporo",
       "depart": "2027-08-18",
-      "prix_pp": 1137,
+      "prix_pp": 1150,
       "jours": 13
     }
   ]
