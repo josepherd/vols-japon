@@ -383,7 +383,7 @@ const l2 = el('p');
 l2.append(lu(quoi, direTrajet(direDates(quoi))));
 if (AVIS[q.verdict]) l2.append(`. Avis : ${AVIS[q.verdict].dit}.`);
 lect.replaceChildren(l1, l2);
-if (pts.length < 3) lect.append(el('p', null, 'La courbe se remplit à chaque recherche, deux fois par jour.'));
+if (pts.length < 3) lect.append(el('p', null, 'La courbe se remplit à chaque recherche, une fois par jour.'));
 };
 const viaPointeur = e => {
 const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width;

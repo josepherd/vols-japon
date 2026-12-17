@@ -355,7 +355,7 @@ function feuilleOffre(o) {
 }
 const DECIDE = [
   ['horloge', 'Une recherche par jour, vers 8 h.'],
-  ['cal', 'Départ entre le 27 juillet et le 18 août 2027, retour au plus tard le 31 août, séjour de 13 à 16 jours.'],
+  ['cal', 'Départ du 23 au 29 juillet 2027, retour du 6 au 12 août, séjour de 14 à 17 jours, 1 escale au plus.'],
   ['lieu', 'Tokyo, Osaka, Nagoya, Fukuoka ou Sapporo, avec une arrivée et un retour dans la même ville ou non.'],
   ['valise', 'Une valise de 23 kg par personne est toujours comptée. Si le tarif ne la comprend pas, j\'ajoute son prix et l\'offre le signale.'],
   ['seuil', `Sous ${eur(SEUIL)} par personne, je te conseille de réserver et je t'envoie une notification.`],
