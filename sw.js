@@ -1,5 +1,5 @@
 // Service worker de Vols Japon : marche hors connexion (reseau d'abord, sinon copie locale) et affiche les notifications.
-const CACHE = 'vols-japon-v2';
+const CACHE = 'vols-japon-v3';
 const FICHIERS = ['./', './index.html', './manifest.webmanifest', './data.json', './commun/reglages.js', './commun/reglages.css', './designs/1/', './designs/1/style.css', './designs/1/app.js', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -19,7 +19,8 @@ self.addEventListener('fetch', e => {
   const cle = url.pathname.endsWith('/data.json') ? './data.json' : e.request;
   e.respondWith((async () => {
     try {
-      const rep = await fetch(e.request, { cache: 'no-store' });
+      // par l'adresse et non la requete : Safari refuse de recopier une requete de navigation, et l'app restait alors sur sa copie locale
+      const rep = await fetch(e.request.url, { cache: 'no-store', credentials: 'same-origin' });
       if (rep.ok) { const copie = rep.clone(); caches.open(CACHE).then(c => c.put(cle, copie)); }
       return rep;
     } catch {

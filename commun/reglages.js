@@ -328,6 +328,33 @@
         .then(function (reg) { enregistrement = reg; majNotifs(); }, function () { enregistrement = null; majNotifs(); });
     }
     if (location.hash === '#reglages') ouvrir();
+    surveillerPrix();
+  }
+
+  // ---------- Actualisation automatique ----------
+  // Les designs ne rechargent qu'apres 5 min d'absence. Ici on relit data.json (petit fichier) au retour dans l'app,
+  // au retour du reseau et toutes les minutes quand l'app est ouverte ; l'affichage n'est recharge que si les prix ont change.
+  function surveillerPrix() {
+    var r = document.getElementById('actualiser');
+    if (!r) return;
+    var connu = null, dernierCheck = 0;
+    var majDe = function (d) { return (d && d.releve && d.releve[0] && d.releve[0].maj) || null; };
+    var occupe = function () { return r.disabled || r.getAttribute('aria-busy') === 'true' || /\b(en-cours|tourne)\b/.test(r.className); };
+    var verifier = function () {
+      if (document.hidden || Date.now() - dernierCheck < 15000) return;
+      dernierCheck = Date.now();
+      fetch('../../data.json?v=' + Date.now(), { cache: 'no-store' }).then(function (rep) { return rep.json(); }).then(function (d) {
+        var m = majDe(d);
+        if (connu && m && m !== connu && !occupe()) r.click();
+        if (m) connu = m;
+      }).catch(function () { /* hors connexion : on reessaiera */ });
+    };
+    verifier();
+    setInterval(verifier, 60000);
+    document.addEventListener('visibilitychange', verifier);
+    window.addEventListener('pageshow', verifier);
+    window.addEventListener('online', verifier);
+    window.addEventListener('focus', verifier);
   }
   if (sombreSysteme.addEventListener) sombreSysteme.addEventListener('change', function () { if (mode === 'auto') appliquerMode('auto'); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', brancher); else brancher();
